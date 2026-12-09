@@ -33,13 +33,13 @@ export const WordexModal: React.FC<WordexModalProps> = ({
   const combinedItems = [...items, ...(profile.customWords || [])];
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4">
-      <div className="w-full max-w-4xl max-h-[90vh] bg-white rounded-3xl border border-slate-200 shadow-xl flex flex-col overflow-hidden animate-pop">
-        <div className="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
+    <div className="fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3 pt-[max(12px,env(safe-area-inset-top))] pb-[max(12px,env(safe-area-inset-bottom))]">
+      <div className="w-full max-w-4xl max-h-[90dvh] bg-white rounded-3xl border border-slate-200 shadow-xl flex flex-col overflow-hidden animate-pop">
+        <div className="px-4 sm:px-6 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 shrink-0">
+          <div className="flex items-center gap-2 overflow-x-auto">
             <button
               onClick={() => setTab('cards')}
-              className={`px-4 py-2 rounded-xl text-sm font-bold transition-colors ${
+              className={`px-3 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-colors ${
                 tab === 'cards' ? 'bg-sky-600 text-white' : 'bg-white text-slate-700 border border-slate-200'
               }`}
             >
@@ -47,7 +47,7 @@ export const WordexModal: React.FC<WordexModalProps> = ({
             </button>
             <button
               onClick={() => setTab('lanterns')}
-              className={`px-4 py-2 rounded-xl text-sm font-bold transition-colors ${
+              className={`px-3 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-colors ${
                 tab === 'lanterns' ? 'bg-amber-500 text-white' : 'bg-white text-slate-700 border border-slate-200'
               }`}
             >
@@ -55,7 +55,7 @@ export const WordexModal: React.FC<WordexModalProps> = ({
             </button>
             <button
               onClick={() => setTab('trophies')}
-              className={`px-4 py-2 rounded-xl text-sm font-bold transition-colors ${
+              className={`px-3 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-colors ${
                 tab === 'trophies' ? 'bg-emerald-600 text-white' : 'bg-white text-slate-700 border border-slate-200'
               }`}
             >

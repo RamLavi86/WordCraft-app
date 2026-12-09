@@ -129,24 +129,35 @@ export const ProfilePicker: React.FC<ProfilePickerProps> = ({
   };
 
   return (
-    <div className="min-h-screen w-full bg-gradient-to-b from-sky-100 via-amber-50/60 to-emerald-50 flex flex-col justify-between p-6 md:p-10">
-      <header className="max-w-5xl w-full mx-auto flex items-center justify-between gap-4">
+    <div className="min-h-dvh w-full bg-gradient-to-b from-sky-100 via-amber-50/60 to-emerald-50 flex flex-col justify-between p-4 pt-[max(16px,env(safe-area-inset-top))] pb-[max(16px,env(safe-area-inset-bottom))] md:p-10">
+      <header className="max-w-5xl w-full mx-auto flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="font-display text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
             WordCraft Island
           </h1>
-          <p className="text-slate-600 text-sm md:text-base mt-1">
+          <p className="text-slate-600 text-xs sm:text-sm md:text-base mt-0.5">
             האי שבו מילים באנגלית בונות ומאירות את העולם
           </p>
         </div>
 
-        <button
-          onClick={onOpenParentArea}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-800 hover:bg-slate-50 font-semibold text-sm shadow-sm transition-colors whitespace-nowrap shrink-0"
-        >
-          <Lock className="w-4 h-4 text-slate-500" />
-          <span>אזור הורים</span>
-        </button>
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => void soundService.playSoundCheck()}
+            className="flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-amber-100 border border-amber-300 text-amber-950 hover:bg-amber-200 font-bold text-xs sm:text-sm shadow-sm transition-colors whitespace-nowrap"
+          >
+            <Volume2 className="w-4 h-4 text-amber-700" />
+            <span>בדוק שמע</span>
+          </button>
+
+          <button
+            onClick={onOpenParentArea}
+            className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-800 hover:bg-slate-50 font-semibold text-xs sm:text-sm shadow-sm transition-colors whitespace-nowrap"
+          >
+            <Lock className="w-4 h-4 text-slate-500" />
+            <span>אזור הורים</span>
+          </button>
+        </div>
       </header>
 
       <main className="max-w-4xl w-full mx-auto my-auto py-8">

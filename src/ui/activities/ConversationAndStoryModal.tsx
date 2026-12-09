@@ -62,9 +62,9 @@ export const ConversationModal: React.FC<ConversationModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4">
-      <div className="w-full max-w-xl bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden animate-pop">
-        <div className="px-6 py-4 bg-amber-50 border-b border-amber-200 flex items-center justify-between">
+    <div className="fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3 pt-[max(12px,env(safe-area-inset-top))] pb-[max(12px,env(safe-area-inset-bottom))]">
+      <div className="w-full max-w-xl max-h-[90dvh] bg-white rounded-3xl border border-slate-200 shadow-xl flex flex-col overflow-hidden animate-pop">
+        <div className="px-5 py-4 bg-amber-50 border-b border-amber-200 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             <MessageCircle className="w-6 h-6 text-amber-700" />
             <div>
@@ -82,7 +82,7 @@ export const ConversationModal: React.FC<ConversationModalProps> = ({
           </button>
         </div>
 
-        <div className="p-6 space-y-5">
+        <div className="p-5 space-y-4 overflow-y-auto">
           <div className="p-4 rounded-2xl bg-sky-50 border border-sky-200 space-y-2">
             <div className="flex items-center justify-between gap-2">
               <p dir="ltr" className="font-reading text-lg font-bold text-sky-950">
@@ -187,13 +187,13 @@ export const StoryReaderModal: React.FC<StoryReaderModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4">
-      <div className="w-full max-w-2xl bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden animate-pop">
-        <div className="px-6 py-4 bg-emerald-50 border-b border-emerald-200 flex items-center justify-between">
+    <div className="fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3 pt-[max(12px,env(safe-area-inset-top))] pb-[max(12px,env(safe-area-inset-bottom))]">
+      <div className="w-full max-w-2xl max-h-[90dvh] bg-white rounded-3xl border border-slate-200 shadow-xl flex flex-col overflow-hidden animate-pop">
+        <div className="px-5 py-4 bg-emerald-50 border-b border-emerald-200 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             <BookOpen className="w-6 h-6 text-emerald-700" />
             <div>
-              <h2 className="font-display text-lg font-bold text-slate-900">
+              <h2 className="font-display text-base sm:text-lg font-bold text-slate-900">
                 {story.titleHebrew} — <span dir="ltr">{story.titleEnglish}</span>
               </h2>
               <p className="text-xs text-slate-600">
@@ -209,7 +209,7 @@ export const StoryReaderModal: React.FC<StoryReaderModalProps> = ({
           </button>
         </div>
 
-        <div className="p-6 space-y-5">
+        <div className="p-5 space-y-4 overflow-y-auto">
           {!quizMode ? (
             <>
               <div className="p-6 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-4 text-center">
@@ -393,13 +393,13 @@ export const BridgeBuildModal: React.FC<BridgeBuildModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4">
-      <div className="w-full max-w-xl bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden animate-pop">
-        <div className="px-6 py-4 bg-sky-50 border-b border-sky-200 flex items-center justify-between">
+    <div className="fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3 pt-[max(12px,env(safe-area-inset-top))] pb-[max(12px,env(safe-area-inset-bottom))]">
+      <div className="w-full max-w-xl max-h-[90dvh] bg-white rounded-3xl border border-slate-200 shadow-xl flex flex-col overflow-hidden animate-pop">
+        <div className="px-5 py-4 bg-sky-50 border-b border-sky-200 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             <Hammer className="w-6 h-6 text-sky-700" />
             <div>
-              <h2 className="font-display text-lg font-bold text-slate-900">
+              <h2 className="font-display text-base sm:text-lg font-bold text-slate-900">
                 בניית הגשר לאי החווה ({filled.length}/4)
               </h2>
               <p className="text-xs text-slate-600">אתגר בנייה פונקציונלי בהוראות אנגלית</p>
@@ -413,7 +413,7 @@ export const BridgeBuildModal: React.FC<BridgeBuildModalProps> = ({
           </button>
         </div>
 
-        <div className="p-6 space-y-5">
+        <div className="p-5 space-y-4 overflow-y-auto">
           {/* Visual 4-slot bridge meter */}
           <div dir="ltr" className="grid grid-cols-4 gap-2">
             {[0, 1, 2, 3].map((i) => {

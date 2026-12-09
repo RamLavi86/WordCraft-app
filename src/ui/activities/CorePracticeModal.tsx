@@ -261,16 +261,16 @@ export const CorePracticeModal: React.FC<CorePracticeModalProps> = ({
       : 'אמרו בקול — תרגול הגייה';
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4">
-      <div className="w-full max-w-2xl bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden animate-pop">
+    <div className="fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3 pt-[max(12px,env(safe-area-inset-top))] pb-[max(12px,env(safe-area-inset-bottom))]">
+      <div className="w-full max-w-2xl max-h-[92dvh] bg-white rounded-3xl border border-slate-200 shadow-xl flex flex-col overflow-hidden animate-pop">
         {/* Header */}
-        <div className="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center">
+        <div className="px-4 sm:px-6 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-3 shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center shrink-0">
               <Sparkles className="w-5 h-5 text-amber-600" />
             </div>
-            <div>
-              <h2 className="font-display text-lg md:text-xl font-bold text-slate-900">
+            <div className="min-w-0">
+              <h2 className="font-display text-base sm:text-lg md:text-xl font-bold text-slate-900 truncate">
                 {headerTitle}
               </h2>
               <p className="text-xs text-slate-500">
@@ -282,14 +282,14 @@ export const CorePracticeModal: React.FC<CorePracticeModalProps> = ({
           <button
             onClick={onClose}
             aria-label="סגור"
-            className="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-700"
+            className="w-10 h-10 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-slate-700 shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Body */}
-        <div className="p-6 space-y-5">
+        <div className="p-4 sm:p-6 space-y-4 overflow-y-auto">
           {/* Audio & Tiko Help strip */}
           <div className="flex flex-wrap items-center justify-between gap-3 bg-sky-50 border border-sky-200 rounded-2xl p-4">
             <div className="flex items-center gap-2 flex-wrap">

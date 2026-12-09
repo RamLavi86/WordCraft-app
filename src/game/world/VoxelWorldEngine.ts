@@ -12,19 +12,32 @@ import {
 import { BLOCK_PALETTE, createSignTexture, createVoxelBlockTexture } from './textures';
 
 export type WorldInteractionTarget =
-  | { kind: 'npc'; npcId: 'granny' | 'mira' | 'quill' | 'tiko' }
-  | { kind: 'mumbler'; mumblerId: string; wordId: string }
-  | { kind: 'hush_block'; blockKey: string }
-  | { kind: 'workbench' }
-  | { kind: 'bridge_slot'; slotIndex: number }
-  | { kind: 'chest' }
-  | { kind: 'sign'; label: string };
+  | { kind: 'npc'; npcId: 'granny' | 'mira' | 'quill' | 'tiko'; labelHe: string }
+  | { kind: 'mumbler'; mumblerId: string; wordId: string; labelHe: string }
+  | { kind: 'hush_block'; blockKey: string; labelHe: string }
+  | { kind: 'workbench'; labelHe: string }
+  | { kind: 'bridge_slot'; slotIndex: number; labelHe: string }
+  | { kind: 'chest'; labelHe: string }
+  | { kind: 'sign'; label: string; labelHe: string };
+
+export type QuestBeaconKey =
+  | 'granny'
+  | 'hush'
+  | 'workbench'
+  | 'mira'
+  | 'bridge'
+  | 'quill'
+  | 'chest';
 
 export interface WorldCallbacks {
   onInteract: (target: WorldInteractionTarget) => void;
+  onNearTargetChange: (target: WorldInteractionTarget | null) => void;
   onPlaceVoxel: (voxel: PlacedVoxel) => void;
   onRemoveVoxel: (x: number, y: number, z: number) => void;
   onWaterRescue: () => void;
+  onBounce: () => void;
+  onJump?: () => void;
+  onStep?: () => void;
   onContextLostChange?: (lost: boolean) => void;
 }
 
@@ -34,10 +47,36 @@ interface Particle {
   life: number;
 }
 
+interface ActorAnchor {
+  pos: THREE.Vector3;
+  target: WorldInteractionTarget;
+  isActive: () => boolean;
+}
+
 const _vec3A = new THREE.Vector3();
 const _vec3B = new THREE.Vector3();
 const _raycaster = new THREE.Raycaster();
 const _pointer = new THREE.Vector2();
+
+function dampAngle(current: number, target: number, lambda: number, dt: number): number {
+  const diff = Math.atan2(Math.sin(target - current), Math.cos(target - current));
+  return current + diff * (1 - Math.exp(-lambda * dt));
+}
+
+function addContactShadow(parent: THREE.Object3D, radius = 0.45) {
+  const shadow = new THREE.Mesh(
+    new THREE.CircleGeometry(radius, 18),
+    new THREE.MeshBasicMaterial({
+      color: 0x0f172a,
+      transparent: true,
+      opacity: 0.24,
+      depthWrite: false,
+    })
+  );
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.position.y = 0.02;
+  parent.add(shadow);
+}
 
 export class VoxelWorldEngine {
   private container: HTMLElement;
@@ -52,37 +91,42 @@ export class VoxelWorldEngine {
 
   // Player & companions
   private playerRig: ReturnType<typeof createWordsmithCharacter>;
-  private playerPos = new THREE.Vector3(0, 0.5, 2);
-  private playerVelY = 0;
+  private playerPos = new THREE.Vector3(-2.5, 0.5, -0.2);
+  private playerVel = new THREE.Vector3(0, 0, 0);
   private playerYaw = 0;
   private walkPhase = 0;
+  private lastStepIndex = 0;
+  private strideAmp = 0;
   private tapMoveTarget: THREE.Vector3 | null = null;
+  private tapPendingInteract: WorldInteractionTarget | null = null;
 
   private tikoRig: ReturnType<typeof createTikoOwl>;
-  private tikoPos = new THREE.Vector3(-1.4, 1.3, 1.8);
+  private tikoPos = new THREE.Vector3(-3.8, 1.4, -0.5);
   private celebrationTimer = 0;
 
   private petGroup: THREE.Group;
   private petUnlocked = false;
-  private petPos = new THREE.Vector3(1.5, 0.5, 2.5);
+  private petPos = new THREE.Vector3(-1.2, 0.5, 0.4);
 
   // Camera state
   private cameraMode: 'third' | 'first' = 'third';
-  private camYaw = 0.35;
-  private camPitch = 0.45;
-  private camDistance = 11.5;
-  private camCurrentPos = new THREE.Vector3(4, 7, 13);
-  private camCurrentLook = new THREE.Vector3(0, 1, 0);
+  private camYaw = 0.25;
+  private camPitch = 0.42;
+  private camDistance = 10.5;
+  private camCurrentPos = new THREE.Vector3(-2.5, 6.5, 9.5);
+  private camCurrentLook = new THREE.Vector3(-2.5, 1.2, -0.5);
 
-  // Input state
+  // Isolated pointer tracking for mobile multi-touch
   private keys: Record<string, boolean> = {};
   private joystickVec = new THREE.Vector2(0, 0);
-  private isDragging = false;
+  private dragPointerId: number | null = null;
   private dragMoved = false;
   private pointerDownPos = { x: 0, y: 0 };
 
   // World groups & materials
   private interactables: THREE.Object3D[] = [];
+  private actorAnchors: ActorAnchor[] = [];
+  private lastNearKey = '';
   private groundMeshes: THREE.Object3D[] = [];
   private terrainMat!: THREE.MeshStandardMaterial;
   private hushMat!: THREE.MeshStandardMaterial;
@@ -92,6 +136,7 @@ export class VoxelWorldEngine {
   private buildMode = false;
   private activeBlockType: BlockType = 'oak';
   private customVoxelMeshes = new Map<string, THREE.Mesh>();
+  private customVoxelsData: PlacedVoxel[] = [];
   private hushBlockMeshes = new Map<string, THREE.Mesh>();
   private bridgeSlotMeshes: THREE.Mesh[] = [];
   private mumblerGroups = new Map<string, THREE.Group>();
@@ -100,6 +145,11 @@ export class VoxelWorldEngine {
   private sunLight!: THREE.DirectionalLight;
   private hemiLight!: THREE.HemisphereLight;
   private restorationRatio = 0.15;
+
+  // Quest Beacon
+  private questBeaconGroup: THREE.Group;
+  private questBeaconRing: THREE.Mesh;
+  private questTargetPos = new THREE.Vector3(-4.6, 0.52, -2.4);
 
   private particles: Particle[] = [];
   private particleGeo = new THREE.BoxGeometry(0.18, 0.18, 0.18);
@@ -139,18 +189,20 @@ export class VoxelWorldEngine {
       Math.max(1, container.clientWidth),
       Math.max(1, container.clientHeight)
     );
+    this.renderer.domElement.style.touchAction = 'none';
+    this.renderer.domElement.style.display = 'block';
     container.appendChild(this.renderer.domElement);
 
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color('#b6dce8');
-    this.scene.fog = new THREE.FogExp2('#b6dce8', 0.015);
+    this.scene.fog = new THREE.FogExp2('#b6dce8', 0.013);
 
     const pmrem = new THREE.PMREMGenerator(this.renderer);
     this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     pmrem.dispose();
 
     this.camera = new THREE.PerspectiveCamera(
-      52,
+      54,
       Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight),
       0.1,
       140
@@ -160,7 +212,34 @@ export class VoxelWorldEngine {
     this.initBlockMaterials();
     this.buildWorldGeometry();
 
+    // Quest Beacon Ring + Floating Diamond
+    this.questBeaconGroup = new THREE.Group();
+    this.questBeaconRing = new THREE.Mesh(
+      new THREE.RingGeometry(0.75, 1.05, 24),
+      new THREE.MeshBasicMaterial({
+        color: '#facc15',
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.9,
+      })
+    );
+    this.questBeaconRing.rotation.x = -Math.PI / 2;
+    const beaconDiamond = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.28, 0),
+      new THREE.MeshStandardMaterial({
+        color: '#fde047',
+        emissive: new THREE.Color('#f59e0b'),
+        emissiveIntensity: 0.7,
+        roughness: 0.25,
+      })
+    );
+    beaconDiamond.position.y = 2.4;
+    this.questBeaconGroup.add(this.questBeaconRing, beaconDiamond);
+    this.questBeaconGroup.position.copy(this.questTargetPos);
+    this.scene.add(this.questBeaconGroup);
+
     this.playerRig = createWordsmithCharacter();
+    addContactShadow(this.playerRig.group, 0.45);
     this.playerRig.group.position.copy(this.playerPos);
     this.scene.add(this.playerRig.group);
 
@@ -169,11 +248,13 @@ export class VoxelWorldEngine {
     this.tikoRig.group.userData.interact = {
       kind: 'npc',
       npcId: 'tiko',
+      labelHe: 'דבר עם טיקו',
     } as WorldInteractionTarget;
     this.interactables.push(this.tikoRig.group);
     this.scene.add(this.tikoRig.group);
 
     this.petGroup = createFoxPet();
+    addContactShadow(this.petGroup, 0.35);
     this.petGroup.visible = false;
     this.scene.add(this.petGroup);
 
@@ -186,10 +267,10 @@ export class VoxelWorldEngine {
   }
 
   private setupLighting() {
-    this.hemiLight = new THREE.HemisphereLight('#bae6fd', '#8b7355', 0.85);
+    this.hemiLight = new THREE.HemisphereLight('#bae6fd', '#8b7355', 0.9);
     this.scene.add(this.hemiLight);
 
-    this.sunLight = new THREE.DirectionalLight('#fff5db', 1.45);
+    this.sunLight = new THREE.DirectionalLight('#fff5db', 1.4);
     this.sunLight.position.set(14, 24, 16);
     if (!this.isSoftwareGl) {
       this.sunLight.castShadow = true;
@@ -239,28 +320,38 @@ export class VoxelWorldEngine {
     const hushTex = createVoxelBlockTexture('#7e8794', '#475569', 'hush', maxAniso);
     this.hushMat = new THREE.MeshStandardMaterial({
       map: hushTex,
-      roughness: 0.55,
-      metalness: 0.1,
+      roughness: 0.5,
+      metalness: 0.12,
       emissive: new THREE.Color('#6366f1'),
-      emissiveIntensity: 0.28,
+      emissiveIntensity: 0.32,
     });
   }
 
+  private registerInteractable(
+    obj: THREE.Object3D,
+    target: WorldInteractionTarget,
+    worldPos: THREE.Vector3,
+    isActive: () => boolean = () => obj.visible
+  ) {
+    obj.userData.interact = target;
+    this.interactables.push(obj);
+    this.actorAnchors.push({ pos: worldPos.clone(), target, isActive });
+  }
+
   private buildWorldGeometry() {
-    // Ocean plane
     const oceanGeo = new THREE.PlaneGeometry(160, 160, 12, 12);
     oceanGeo.rotateX(-Math.PI / 2);
     const oceanMat = new THREE.MeshStandardMaterial({
-      color: '#14b8a6',
-      roughness: 0.18,
-      metalness: 0.18,
+      color: '#0ea5e9',
+      roughness: 0.2,
+      metalness: 0.15,
     });
     this.oceanMesh = new THREE.Mesh(oceanGeo, oceanMat);
     this.oceanMesh.position.y = -0.35;
     this.oceanMesh.receiveShadow = true;
     this.scene.add(this.oceanMesh);
 
-    // Home Island base (rounded voxel-style stepped platform)
+    // Home Island
     const homeBase = new THREE.Mesh(new THREE.BoxGeometry(22, 1.5, 20), this.blockMaterials.sand!);
     homeBase.position.set(0, -0.5, 0);
     homeBase.receiveShadow = true;
@@ -272,7 +363,15 @@ export class VoxelWorldEngine {
     this.groundMeshes.push(homeTop);
     this.scene.add(homeTop);
 
-    // Home Build Plot frame (offset slightly on Y to prevent z-fighting)
+    // Stepping stone path between Bakery, Workbench, and Dock
+    const pathMat = new THREE.MeshStandardMaterial({
+      color: '#e7d5b8',
+      roughness: 0.9,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+    });
+    const path1 = new THREE.Mesh(new THREE.BoxGeometry(14, 0.04, 1.4), pathMat);
+    path1.position.set(2.5, 0.52, 0);
     const plotOutline = new THREE.Mesh(
       new THREE.BoxGeometry(7, 0.04, 6),
       new THREE.MeshStandardMaterial({
@@ -283,9 +382,8 @@ export class VoxelWorldEngine {
       })
     );
     plotOutline.position.set(-3.5, 0.52, 5);
-    plotOutline.receiveShadow = true;
-    this.groundMeshes.push(plotOutline);
-    this.scene.add(plotOutline);
+    this.groundMeshes.push(path1, plotOutline);
+    this.scene.add(path1, plotOutline);
 
     // Sunrise Bakery Building
     const bakeryGroup = new THREE.Group();
@@ -303,39 +401,54 @@ export class VoxelWorldEngine {
       new THREE.MeshStandardMaterial({ map: createSignTexture('BAKERY', false), roughness: 0.6 })
     );
     this.signMesh.position.set(0, 2.35, 2.15);
-    this.signMesh.userData.interact = { kind: 'sign', label: 'BAKERY' } as WorldInteractionTarget;
-    this.interactables.push(this.signMesh);
     bakeryGroup.add(walls, roof, awning, this.signMesh);
     bakeryGroup.position.set(-5, 0.5, -5);
     this.scene.add(bakeryGroup);
+    this.registerInteractable(
+      this.signMesh,
+      { kind: 'sign', label: 'BAKERY', labelHe: 'קרא שלט BAKERY' },
+      new THREE.Vector3(-5, 0.5, -2.8)
+    );
 
     // Word Workbench
     const bench = new THREE.Group();
-    const bTop = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.25, 1.2), this.blockMaterials.lantern!);
+    const bTop = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.28, 1.3), this.blockMaterials.lantern!);
     bTop.position.set(0, 0.95, 0);
     const bBase = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.85, 0.9), this.blockMaterials.oak!);
     bBase.position.set(0, 0.42, 0);
     bench.add(bBase, bTop);
-    bench.position.set(2.5, 0.5, 4.5);
-    bench.userData.interact = { kind: 'workbench' } as WorldInteractionTarget;
-    this.interactables.push(bench);
+    addContactShadow(bench, 0.8);
+    bench.position.set(2.2, 0.5, 3.6);
     this.scene.add(bench);
+    this.registerInteractable(
+      bench,
+      { kind: 'workbench', labelHe: 'פתח שולחן יצירה' },
+      bench.position
+    );
 
     // NPCs
     const granny = createNpcModel('granny');
+    addContactShadow(granny, 0.5);
     granny.position.set(-4.6, 0.5, -2.4);
-    granny.userData.interact = { kind: 'npc', npcId: 'granny' } as WorldInteractionTarget;
-    this.interactables.push(granny);
     this.scene.add(granny);
+    this.registerInteractable(
+      granny,
+      { kind: 'npc', npcId: 'granny', labelHe: 'דבר עם סבתא ברמבל' },
+      granny.position
+    );
 
     const mira = createNpcModel('mira');
-    mira.position.set(9.2, 0.5, -2.2);
+    addContactShadow(mira, 0.5);
+    mira.position.set(9.2, 0.5, -2.0);
     mira.rotation.y = Math.PI * 0.4;
-    mira.userData.interact = { kind: 'npc', npcId: 'mira' } as WorldInteractionTarget;
-    this.interactables.push(mira);
     this.scene.add(mira);
+    this.registerInteractable(
+      mira,
+      { kind: 'npc', npcId: 'mira', labelHe: 'דבר עם קפטן מירה' },
+      mira.position
+    );
 
-    // Eastern Pier & 4 Bridge Target Slots (x = 11, 12, 13, 14)
+    // Eastern Pier & 4 Bridge Slots
     const pier = new THREE.Mesh(new THREE.BoxGeometry(2, 0.4, 2.6), this.blockMaterials.oak!);
     pier.position.set(10, 0.4, 0);
     this.groundMeshes.push(pier);
@@ -345,20 +458,24 @@ export class VoxelWorldEngine {
       const slotMat = new THREE.MeshStandardMaterial({
         color: '#fde047',
         transparent: true,
-        opacity: 0.42,
+        opacity: 0.45,
         roughness: 0.3,
         emissive: new THREE.Color('#f59e0b'),
         emissiveIntensity: 0.35,
       });
       const slot = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.32, 2.1), slotMat);
       slot.position.set(11.5 + i, 0.42, 0);
-      slot.userData.interact = { kind: 'bridge_slot', slotIndex: i } as WorldInteractionTarget;
-      this.interactables.push(slot);
       this.bridgeSlotMeshes.push(slot);
       this.scene.add(slot);
+      this.registerInteractable(
+        slot,
+        { kind: 'bridge_slot', slotIndex: i, labelHe: 'בנה מקטע גשר' },
+        slot.position,
+        () => (slot.material as THREE.MeshStandardMaterial).transparent
+      );
     }
 
-    // Farm Outpost Island across the bridge (x = 15..24)
+    // Farm Outpost Island
     const farmSand = new THREE.Mesh(new THREE.BoxGeometry(10, 1.5, 12), this.blockMaterials.sand!);
     farmSand.position.set(20, -0.5, 0);
     const farmTop = new THREE.Mesh(new THREE.BoxGeometry(9, 0.5, 10.5), this.terrainMat);
@@ -368,25 +485,31 @@ export class VoxelWorldEngine {
     this.scene.add(farmSand, farmTop);
 
     const quill = createNpcModel('quill');
+    addContactShadow(quill, 0.65);
     quill.position.set(18.5, 0.5, -1.5);
     quill.rotation.y = -Math.PI * 0.4;
-    quill.userData.interact = { kind: 'npc', npcId: 'quill' } as WorldInteractionTarget;
-    this.interactables.push(quill);
     this.scene.add(quill);
+    this.registerInteractable(
+      quill,
+      { kind: 'npc', npcId: 'quill', labelHe: 'קרא סיפור עם קוויל' },
+      quill.position
+    );
 
-    // Farm Treasure Chest
     const chest = new THREE.Group();
     const chestBody = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.7, 0.8), this.blockMaterials.terracotta!);
     chestBody.position.set(0, 0.35, 0);
     const chestBand = new THREE.Mesh(new THREE.BoxGeometry(1.16, 0.16, 0.86), this.blockMaterials.lantern!);
     chestBand.position.set(0, 0.65, 0);
     chest.add(chestBody, chestBand);
+    addContactShadow(chest, 0.6);
     chest.position.set(21.5, 0.5, 1.8);
-    chest.userData.interact = { kind: 'chest' } as WorldInteractionTarget;
-    this.interactables.push(chest);
     this.scene.add(chest);
+    this.registerInteractable(
+      chest,
+      { kind: 'chest', labelHe: 'פתח תיבת אוצר' },
+      chest.position
+    );
 
-    // Trees
     const treePositions: [number, number][] = [
       [-8, 6],
       [6, -6],
@@ -399,43 +522,76 @@ export class VoxelWorldEngine {
       this.scene.add(tree);
     });
 
-    // Glowing Hush Blocks for Word Mining
+    // Glowing Hush Crystals placed along the village loop so they are super easy to spot
     const hushCoords: [string, number, number][] = [
-      ['h1', -2, 0],
-      ['h2', 4, -4],
-      ['h3', 5, 3],
-      ['h4', -7, 1],
+      ['h1', -1.5, -2.5],
+      ['h2', 2.0, -3.5],
+      ['h3', 4.5, 2.2],
+      ['h4', -6.5, 1.5],
     ];
     hushCoords.forEach(([key, hx, hz]) => {
       const hb = new THREE.Mesh(this.blockGeo, this.hushMat);
       hb.position.set(hx, 1.0, hz);
       hb.castShadow = true;
-      hb.userData.interact = { kind: 'hush_block', blockKey: key } as WorldInteractionTarget;
-      this.interactables.push(hb);
       this.hushBlockMeshes.set(key, hb);
       this.scene.add(hb);
+      this.registerInteractable(
+        hb,
+        { kind: 'hush_block', blockKey: key, labelHe: 'חצוב אבן מילים!' },
+        hb.position
+      );
     });
 
     // Playful Mumblers
     const mumblerDefs: [string, string, string, number, number][] = [
-      ['mum_1', 'hsip', 'w_ship', 4.5, -0.5],
-      ['mum_2', 'akce', 'w_cake', -1.5, -5.5],
+      ['mum_1', 'hsip', 'w_ship', 5.2, -0.8],
+      ['mum_2', 'akce', 'w_cake', -0.8, -5.8],
     ];
     mumblerDefs.forEach(([id, scrambled, wordId, mx, mz]) => {
       const mg = createMumblerModel(scrambled);
+      addContactShadow(mg, 0.55);
       mg.position.set(mx, 0.5, mz);
-      mg.userData.interact = {
-        kind: 'mumbler',
-        mumblerId: id,
-        wordId,
-      } as WorldInteractionTarget;
-      this.interactables.push(mg);
       this.mumblerGroups.set(id, mg);
       this.scene.add(mg);
+      this.registerInteractable(
+        mg,
+        { kind: 'mumbler', mumblerId: id, wordId, labelHe: 'אתגר את המַמְלֵל!' },
+        mg.position
+      );
     });
   }
 
-  // Public state sync API called from React
+  public setQuestBeacon(key: QuestBeaconKey) {
+    if (key === 'granny') {
+      this.questTargetPos.set(-4.6, 0.52, -2.4);
+    } else if (key === 'hush') {
+      let found = new THREE.Vector3(-1.5, 0.52, -2.5);
+      for (const hb of this.hushBlockMeshes.values()) {
+        if (hb.visible) {
+          found = new THREE.Vector3(hb.position.x, 0.52, hb.position.z);
+          break;
+        }
+      }
+      this.questTargetPos.copy(found);
+    } else if (key === 'workbench') {
+      this.questTargetPos.set(2.2, 0.52, 3.6);
+    } else if (key === 'mira') {
+      this.questTargetPos.set(9.2, 0.52, -2.0);
+    } else if (key === 'bridge') {
+      this.questTargetPos.set(10.5, 0.52, 0);
+    } else if (key === 'quill') {
+      this.questTargetPos.set(18.5, 0.52, -1.5);
+    } else if (key === 'chest') {
+      this.questTargetPos.set(21.5, 0.52, 1.8);
+    }
+    this.questBeaconGroup.position.copy(this.questTargetPos);
+  }
+
+  public walkToQuestBeacon() {
+    this.tapMoveTarget = this.questTargetPos.clone();
+    this.tapPendingInteract = null;
+  }
+
   public setRestorationRatio(ratio: number) {
     this.restorationRatio = THREE.MathUtils.clamp(ratio, 0, 1);
     const grey = new THREE.Color('#8b95a1');
@@ -482,6 +638,7 @@ export class VoxelWorldEngine {
   }
 
   public syncCustomBlocks(voxels: PlacedVoxel[]) {
+    this.customVoxelsData = voxels;
     const wanted = new Set<string>();
     for (const v of voxels) {
       const key = `${v.x},${v.y},${v.z}`;
@@ -529,8 +686,9 @@ export class VoxelWorldEngine {
   }
 
   public triggerJump() {
-    if (this.playerPos.y <= 0.56) {
-      this.playerVelY = 7.4;
+    if (this.playerPos.y <= 0.6) {
+      this.playerVel.y = 7.6;
+      this.callbacks.onJump?.();
     }
   }
 
@@ -582,6 +740,7 @@ export class VoxelWorldEngine {
     dom.addEventListener('pointerdown', this.onPointerDown);
     window.addEventListener('pointermove', this.onPointerMove);
     window.addEventListener('pointerup', this.onPointerUp);
+    window.addEventListener('pointercancel', this.onPointerUp);
     dom.addEventListener('webglcontextlost', this.onContextLost);
     dom.addEventListener('webglcontextrestored', this.onContextRestored);
   }
@@ -614,26 +773,27 @@ export class VoxelWorldEngine {
   };
 
   private onPointerDown = (e: PointerEvent) => {
-    this.isDragging = true;
+    if (this.dragPointerId !== null) return;
+    this.dragPointerId = e.pointerId;
     this.dragMoved = false;
     this.pointerDownPos = { x: e.clientX, y: e.clientY };
   };
 
   private onPointerMove = (e: PointerEvent) => {
-    if (!this.isDragging) return;
+    if (this.dragPointerId !== e.pointerId) return;
     const dx = e.clientX - this.pointerDownPos.x;
     const dy = e.clientY - this.pointerDownPos.y;
-    if (Math.hypot(dx, dy) > 5) {
+    if (Math.hypot(dx, dy) > 6) {
       this.dragMoved = true;
-      this.camYaw -= dx * 0.006;
-      this.camPitch = THREE.MathUtils.clamp(this.camPitch + dy * 0.005, 0.12, 1.15);
+      this.camYaw -= dx * 0.0065;
+      this.camPitch = THREE.MathUtils.clamp(this.camPitch + dy * 0.005, 0.16, 1.12);
       this.pointerDownPos = { x: e.clientX, y: e.clientY };
     }
   };
 
   private onPointerUp = (e: PointerEvent) => {
-    if (!this.isDragging) return;
-    this.isDragging = false;
+    if (this.dragPointerId !== e.pointerId) return;
+    this.dragPointerId = null;
     if (this.dragMoved) return;
 
     const rect = this.renderer.domElement.getBoundingClientRect();
@@ -650,13 +810,25 @@ export class VoxelWorldEngine {
     _pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
     _raycaster.setFromCamera(_pointer, this.camera);
 
-    // 1. Check interactive actors/objects first
+    // 1. Check interactive actors/objects: if far, walk smoothly to them first; if close, interact immediately!
     const actorHits = _raycaster.intersectObjects(this.interactables, true);
     if (actorHits.length > 0) {
       let cur: THREE.Object3D | null = actorHits[0].object;
       while (cur) {
         if (cur.visible && cur.userData?.interact) {
-          this.callbacks.onInteract(cur.userData.interact as WorldInteractionTarget);
+          const target = cur.userData.interact as WorldInteractionTarget;
+          const objWorldPos = new THREE.Vector3();
+          cur.getWorldPosition(objWorldPos);
+          const dist = Math.hypot(
+            objWorldPos.x - this.playerPos.x,
+            objWorldPos.z - this.playerPos.z
+          );
+          if (dist <= 3.5) {
+            this.callbacks.onInteract(target);
+          } else {
+            this.tapMoveTarget = objWorldPos;
+            this.tapPendingInteract = target;
+          }
           return;
         }
         cur = cur.parent;
@@ -684,120 +856,186 @@ export class VoxelWorldEngine {
         }
       } else {
         this.tapMoveTarget = hit.point.clone();
+        this.tapPendingInteract = null;
       }
     }
   };
 
   private isSupportedAt(x: number, z: number): boolean {
-    // Home Island
     if (x >= -9.8 && x <= 10.6 && z >= -8.8 && z <= 8.8) return true;
-    // Farm Outpost
     if (x >= 15.2 && x <= 24.4 && z >= -5.2 && z <= 5.2) return true;
-    // Bridge slots (filled)
     if (z >= -1.2 && z <= 1.2 && x >= 10.6 && x <= 15.4) {
       const idx = Math.floor(x - 11);
       if (idx >= 0 && idx < this.bridgeSlotMeshes.length) {
-        return !this.bridgeSlotMeshes[idx].material || !(this.bridgeSlotMeshes[idx].material as THREE.MeshStandardMaterial).transparent;
+        return !(this.bridgeSlotMeshes[idx].material as THREE.MeshStandardMaterial).transparent;
       }
     }
     return false;
   }
 
+  private updateProximity() {
+    let closest: ActorAnchor | null = null;
+    let bestDist = 2.8;
+    for (const anchor of this.actorAnchors) {
+      if (!anchor.isActive()) continue;
+      const d = Math.hypot(
+        anchor.pos.x - this.playerPos.x,
+        anchor.pos.z - this.playerPos.z
+      );
+      if (d < bestDist) {
+        bestDist = d;
+        closest = anchor;
+      }
+    }
+    const nearKey = closest ? JSON.stringify(closest.target) : '';
+    if (nearKey !== this.lastNearKey) {
+      this.lastNearKey = nearKey;
+      this.callbacks.onNearTargetChange(closest ? closest.target : null);
+    }
+  }
+
   private updatePlayer(dt: number, elapsed: number) {
-    let moveX = this.joystickVec.x;
-    let moveZ = this.joystickVec.y;
-    if (this.keys['KeyW'] || this.keys['ArrowUp']) moveZ -= 1;
-    if (this.keys['KeyS'] || this.keys['ArrowDown']) moveZ += 1;
-    if (this.keys['KeyA'] || this.keys['ArrowLeft']) moveX -= 1;
-    if (this.keys['KeyD'] || this.keys['ArrowRight']) moveX += 1;
+    let inputX = this.joystickVec.x;
+    let inputZ = this.joystickVec.y;
+    if (this.keys['KeyW'] || this.keys['ArrowUp']) inputZ -= 1;
+    if (this.keys['KeyS'] || this.keys['ArrowDown']) inputZ += 1;
+    if (this.keys['KeyA'] || this.keys['ArrowLeft']) inputX -= 1;
+    if (this.keys['KeyD'] || this.keys['ArrowRight']) inputX += 1;
 
-    if (Math.hypot(moveX, moveZ) > 0.05) {
+    let desiredVx = 0;
+    let desiredVz = 0;
+
+    if (Math.hypot(inputX, inputZ) > 0.08) {
       this.tapMoveTarget = null;
-      const len = Math.hypot(moveX, moveZ);
-      moveX /= len;
-      moveZ /= len;
+      this.tapPendingInteract = null;
+      const mag = Math.min(1, Math.hypot(inputX, inputZ));
+      const nx = inputX / Math.hypot(inputX, inputZ);
+      const nz = inputZ / Math.hypot(inputX, inputZ);
 
-      // Rotate relative to camera yaw
       const sin = Math.sin(this.camYaw);
       const cos = Math.cos(this.camYaw);
-      const worldX = moveX * cos + moveZ * sin;
-      const worldZ = -moveX * sin + moveZ * cos;
-
-      const speed = 6.2;
-      this.playerPos.x += worldX * speed * dt;
-      this.playerPos.z += worldZ * speed * dt;
-      this.playerYaw = Math.atan2(worldX, worldZ);
-      this.walkPhase += dt * 11;
+      const worldX = nx * cos + nz * sin;
+      const worldZ = -nx * sin + nz * cos;
+      const speed = 6.4 * mag;
+      desiredVx = worldX * speed;
+      desiredVz = worldZ * speed;
     } else if (this.tapMoveTarget) {
       const dx = this.tapMoveTarget.x - this.playerPos.x;
       const dz = this.tapMoveTarget.z - this.playerPos.z;
       const dist = Math.hypot(dx, dz);
-      if (dist < 0.35) {
+      const stopRadius = this.tapPendingInteract ? 2.1 : 0.35;
+      if (dist <= stopRadius) {
+        const pending = this.tapPendingInteract;
         this.tapMoveTarget = null;
+        this.tapPendingInteract = null;
+        if (pending) {
+          this.callbacks.onInteract(pending);
+        }
       } else {
-        const speed = 5.8;
-        this.playerPos.x += (dx / dist) * speed * dt;
-        this.playerPos.z += (dz / dist) * speed * dt;
-        this.playerYaw = Math.atan2(dx, dz);
-        this.walkPhase += dt * 10;
+        const speed = 6.0;
+        desiredVx = (dx / dist) * speed;
+        desiredVz = (dz / dist) * speed;
       }
-    } else {
-      this.walkPhase = 0;
     }
 
-    // Gravity & ground support
-    this.playerVelY -= 18 * dt;
-    this.playerPos.y += this.playerVelY * dt;
+    // Smooth acceleration & friction
+    this.playerVel.x = THREE.MathUtils.damp(this.playerVel.x, desiredVx, 14, dt);
+    this.playerVel.z = THREE.MathUtils.damp(this.playerVel.z, desiredVz, 14, dt);
+
+    this.playerPos.x += this.playerVel.x * dt;
+    this.playerPos.z += this.playerVel.z * dt;
+
+    const horizSpeed = Math.hypot(this.playerVel.x, this.playerVel.z);
+    if (horizSpeed > 0.25) {
+      const targetYaw = Math.atan2(this.playerVel.x, this.playerVel.z);
+      this.playerYaw = dampAngle(this.playerYaw, targetYaw, 14, dt);
+      this.walkPhase += dt * horizSpeed * 1.85;
+      this.strideAmp = THREE.MathUtils.damp(this.strideAmp, Math.min(1, horizSpeed / 5), 12, dt);
+    } else {
+      this.strideAmp = THREE.MathUtils.damp(this.strideAmp, 0, 12, dt);
+    }
+
+    // Gravity & ground/bouncy support
+    this.playerVel.y -= 19 * dt;
+    this.playerPos.y += this.playerVel.y * dt;
+
+    // Check custom bouncy blocks underfoot
+    const px = Math.round(this.playerPos.x);
+    const pz = Math.round(this.playerPos.z);
+    const standingBouncy = this.customVoxelsData.some(
+      (v) => v.type === 'bouncy' && v.x === px && v.z === pz && Math.abs(this.playerPos.y - (v.y + 1.0)) < 0.45
+    );
+    if (standingBouncy && this.playerVel.y <= 0) {
+      this.playerVel.y = 12.2;
+      this.callbacks.onBounce();
+    }
 
     const supported = this.isSupportedAt(this.playerPos.x, this.playerPos.z);
     if (supported && this.playerPos.y <= 0.5) {
       this.playerPos.y = 0.5;
-      this.playerVelY = 0;
+      this.playerVel.y = 0;
     } else if (!supported && this.playerPos.y < -0.5) {
-      // Gentle water float rescue (§4.2) — never lose/die
-      this.playerPos.set(0, 0.6, 2);
-      this.playerVelY = 0;
+      this.playerPos.set(-2.5, 0.6, -0.2);
+      this.playerVel.set(0, 0, 0);
       this.tapMoveTarget = null;
+      this.tapPendingInteract = null;
       this.callbacks.onWaterRescue();
     }
 
-    this.playerRig.group.position.copy(this.playerPos);
-    this.playerRig.group.rotation.y = this.playerYaw;
-    const swing = Math.sin(this.walkPhase) * 0.45;
-    this.playerRig.leftLeg.rotation.x = swing;
-    this.playerRig.rightLeg.rotation.x = -swing;
-    this.playerRig.leftArm.rotation.x = -swing * 0.7;
-    this.playerRig.rightArm.rotation.x = swing * 0.7;
+    // Footstep sound trigger synced with stride cycle when grounded
+    const isAir = this.playerPos.y > 0.62;
+    if (!isAir && horizSpeed > 1.2) {
+      const stepIndex = Math.floor(this.walkPhase / Math.PI);
+      if (stepIndex !== this.lastStepIndex) {
+        this.lastStepIndex = stepIndex;
+        this.callbacks.onStep?.();
+      }
+    }
 
-    // Tiko companion smoothly follows over shoulder
-    const targetTikoX = this.playerPos.x - Math.cos(this.playerYaw) * 1.4;
-    const targetTikoZ = this.playerPos.z + Math.sin(this.playerYaw) * 1.4;
-    const bob = Math.sin(elapsed * 3.5) * 0.14;
+    const strideBob = isAir ? 0 : Math.abs(Math.sin(this.walkPhase)) * 0.06 * this.strideAmp;
+    this.playerRig.group.position.set(this.playerPos.x, this.playerPos.y + strideBob, this.playerPos.z);
+    this.playerRig.group.rotation.y = this.playerYaw;
+
+    // Smooth walking & idle breathing animation
+    const swing = Math.sin(this.walkPhase) * 0.56 * this.strideAmp;
+    this.playerRig.leftLeg.rotation.x = isAir ? 0.35 : swing;
+    this.playerRig.rightLeg.rotation.x = isAir ? -0.35 : -swing;
+    this.playerRig.leftArm.rotation.x = isAir ? -0.7 : -swing * 0.85;
+    this.playerRig.rightArm.rotation.x = isAir ? -0.7 : swing * 0.85;
+
+    // Tiko smoothly orbits shoulder
+    const targetTikoX = this.playerPos.x - Math.cos(this.playerYaw) * 1.45;
+    const targetTikoZ = this.playerPos.z + Math.sin(this.playerYaw) * 1.45;
+    const bob = Math.sin(elapsed * 3.4) * 0.14;
     this.tikoPos.x = THREE.MathUtils.damp(this.tikoPos.x, targetTikoX, 4.5, dt);
     this.tikoPos.z = THREE.MathUtils.damp(this.tikoPos.z, targetTikoZ, 4.5, dt);
     this.tikoPos.y = THREE.MathUtils.damp(
       this.tikoPos.y,
-      this.playerPos.y + 1.35 + bob,
+      this.playerPos.y + 1.38 + bob,
       5,
       dt
     );
     this.tikoRig.group.position.copy(this.tikoPos);
-    this.tikoRig.group.rotation.y = this.playerYaw + (this.celebrationTimer > 0 ? elapsed * 8 : 0);
+    this.tikoRig.group.rotation.y =
+      this.celebrationTimer > 0
+        ? this.playerYaw + elapsed * 8
+        : dampAngle(this.tikoRig.group.rotation.y, this.playerYaw, 6, dt);
     const flap = Math.sin(elapsed * 10) * 0.35;
     this.tikoRig.leftWing.rotation.z = flap;
     this.tikoRig.rightWing.rotation.z = -flap;
 
-    // Pet fox follows behind player
     if (this.petUnlocked) {
-      const petTargetX = this.playerPos.x - Math.sin(this.playerYaw) * 1.8;
-      const petTargetZ = this.playerPos.z - Math.cos(this.playerYaw) * 1.8;
-      this.petPos.x = THREE.MathUtils.damp(this.petPos.x, petTargetX, 3.8, dt);
-      this.petPos.z = THREE.MathUtils.damp(this.petPos.z, petTargetZ, 3.8, dt);
+      const petTargetX = this.playerPos.x - Math.sin(this.playerYaw) * 1.85;
+      const petTargetZ = this.playerPos.z - Math.cos(this.playerYaw) * 1.85;
+      this.petPos.x = THREE.MathUtils.damp(this.petPos.x, petTargetX, 4.2, dt);
+      this.petPos.z = THREE.MathUtils.damp(this.petPos.z, petTargetZ, 4.2, dt);
       this.petPos.y =
         0.5 + (this.celebrationTimer > 0 ? Math.abs(Math.sin(elapsed * 11)) * 0.9 : 0);
       this.petGroup.position.copy(this.petPos);
-      this.petGroup.rotation.y = this.playerYaw;
+      this.petGroup.rotation.y = dampAngle(this.petGroup.rotation.y, this.playerYaw, 8, dt);
     }
+
+    this.updateProximity();
   }
 
   private updateCamera(dt: number) {
@@ -817,13 +1055,13 @@ export class VoxelWorldEngine {
       const desiredZ =
         this.playerPos.z + Math.cos(this.camYaw) * Math.cos(this.camPitch) * this.camDistance;
 
-      this.camCurrentPos.x = THREE.MathUtils.damp(this.camCurrentPos.x, desiredX, 6.5, dt);
-      this.camCurrentPos.y = THREE.MathUtils.damp(this.camCurrentPos.y, desiredY, 6.5, dt);
-      this.camCurrentPos.z = THREE.MathUtils.damp(this.camCurrentPos.z, desiredZ, 6.5, dt);
+      this.camCurrentPos.x = THREE.MathUtils.damp(this.camCurrentPos.x, desiredX, 7, dt);
+      this.camCurrentPos.y = THREE.MathUtils.damp(this.camCurrentPos.y, desiredY, 7, dt);
+      this.camCurrentPos.z = THREE.MathUtils.damp(this.camCurrentPos.z, desiredZ, 7, dt);
 
-      this.camCurrentLook.x = THREE.MathUtils.damp(this.camCurrentLook.x, this.playerPos.x, 8, dt);
-      this.camCurrentLook.y = THREE.MathUtils.damp(this.camCurrentLook.y, this.playerPos.y + 1.1, 8, dt);
-      this.camCurrentLook.z = THREE.MathUtils.damp(this.camCurrentLook.z, this.playerPos.z, 8, dt);
+      this.camCurrentLook.x = THREE.MathUtils.damp(this.camCurrentLook.x, this.playerPos.x, 8.5, dt);
+      this.camCurrentLook.y = THREE.MathUtils.damp(this.camCurrentLook.y, this.playerPos.y + 1.1, 8.5, dt);
+      this.camCurrentLook.z = THREE.MathUtils.damp(this.camCurrentLook.z, this.playerPos.z, 8.5, dt);
     }
 
     this.camera.position.copy(this.camCurrentPos);
@@ -835,21 +1073,28 @@ export class VoxelWorldEngine {
       this.celebrationTimer = Math.max(0, this.celebrationTimer - dt);
     }
 
-    // Bob Hush blocks & Mumblers
+    // Quest beacon pulse
+    const pulse = 1 + Math.sin(elapsed * 4) * 0.12;
+    this.questBeaconRing.scale.set(pulse, pulse, 1);
+    const diamond = this.questBeaconGroup.children[1];
+    if (diamond) {
+      diamond.rotation.y = elapsed * 2;
+      diamond.position.y = 2.4 + Math.sin(elapsed * 3) * 0.2;
+    }
+
     this.hushBlockMeshes.forEach((mesh, idxKey) => {
       if (!mesh.visible) return;
       const phase = idxKey.charCodeAt(1) * 0.8;
       mesh.position.y = 1.05 + Math.sin(elapsed * 2.5 + phase) * 0.14;
-      mesh.rotation.y = elapsed * 0.6 + phase;
+      mesh.rotation.y = elapsed * 0.7 + phase;
     });
 
     this.mumblerGroups.forEach((mg, key) => {
       if (!mg.visible) return;
       const phase = key.charCodeAt(key.length - 1);
-      mg.position.y = 0.5 + Math.abs(Math.sin(elapsed * 3.2 + phase)) * 0.25;
+      mg.position.y = 0.5 + Math.abs(Math.sin(elapsed * 3.2 + phase)) * 0.22;
     });
 
-    // Update particles
     for (let i = this.particles.length - 1; i >= 0; i--) {
       const p = this.particles[i];
       p.life -= dt;
@@ -863,7 +1108,6 @@ export class VoxelWorldEngine {
       }
     }
 
-    // Gentle ocean bob
     this.oceanMesh.position.y = -0.35 + Math.sin(elapsed * 1.1) * 0.04;
   }
 
@@ -916,6 +1160,7 @@ export class VoxelWorldEngine {
     window.removeEventListener('keyup', this.onKeyUp);
     window.removeEventListener('pointermove', this.onPointerMove);
     window.removeEventListener('pointerup', this.onPointerUp);
+    window.removeEventListener('pointercancel', this.onPointerUp);
 
     const dom = this.renderer.domElement;
     dom.removeEventListener('pointerdown', this.onPointerDown);

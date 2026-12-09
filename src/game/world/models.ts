@@ -49,12 +49,13 @@ export function createWordsmithCharacter(): {
   const packMat = mat('#b45309', 0.78, 0.05);
 
   const legGeo = new THREE.BoxGeometry(0.24, 0.45, 0.24);
+  legGeo.translate(0, -0.225, 0);
   const leftLeg = new THREE.Mesh(legGeo, bootMat);
-  leftLeg.position.set(-0.16, 0.225, 0);
+  leftLeg.position.set(-0.16, 0.45, 0);
   leftLeg.castShadow = true;
 
   const rightLeg = new THREE.Mesh(legGeo, bootMat);
-  rightLeg.position.set(0.16, 0.225, 0);
+  rightLeg.position.set(0.16, 0.45, 0);
   rightLeg.castShadow = true;
 
   const torso = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.65, 0.36), tunicMat);
@@ -66,10 +67,11 @@ export function createWordsmithCharacter(): {
   backpack.castShadow = true;
 
   const armGeo = new THREE.BoxGeometry(0.18, 0.5, 0.2);
+  armGeo.translate(0, -0.2, 0);
   const leftArm = new THREE.Mesh(armGeo, tunicMat);
-  leftArm.position.set(-0.42, 0.78, 0);
+  leftArm.position.set(-0.42, 0.98, 0);
   const rightArm = new THREE.Mesh(armGeo, tunicMat);
-  rightArm.position.set(0.42, 0.78, 0);
+  rightArm.position.set(0.42, 0.98, 0);
 
   const head = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.52, 0.52), skinMat);
   head.position.set(0, 1.38, 0);

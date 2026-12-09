@@ -14,7 +14,7 @@ This repository includes a pre-configured **Capacitor Android** project (`androi
 ### Option B: Build APK Locally
 Requirements: Node.js 22+, Java 21 (JDK), and Android SDK (`ANDROID_HOME`).
 ```bash
-npm install
+npm install --legacy-peer-deps
 npx tsx src/core/learning/runTests.ts
 npm run build
 npx cap sync android

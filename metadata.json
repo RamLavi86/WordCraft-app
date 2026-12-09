@@ -1,0 +1,6 @@
+{
+  "name": "WordCraft Island",
+  "description": "An original 3D voxel sandbox adventure that teaches English to Hebrew-speaking children aged 7–10 through word crafting, exploration, and adaptive spaced repetition.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

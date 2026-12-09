@@ -1,0 +1,9 @@
+{
+  "appId": "com.wordcraftisland.app",
+  "appName": "WordCraft Island",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#7dd3fc"
+  }
+}

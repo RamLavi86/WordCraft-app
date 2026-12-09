@@ -187,19 +187,68 @@ class SoundAndSpeechService {
     await this.speakEnglish('Welcome to WordCraft Island!');
   }
 
+  private nativeVoiceCache: { en?: number; he?: number; loaded?: boolean } = {};
+
+  private async resolveBestNativeVoice(lang: 'en-US' | 'he-IL'): Promise<number | undefined> {
+    if (!this.nativeVoiceCache.loaded) {
+      this.nativeVoiceCache.loaded = true;
+      try {
+        const { voices } = await TextToSpeech.getSupportedVoices();
+        const scoreVoice = (v: { lang?: string; voiceURI?: string; name?: string; localService?: boolean }, prefixList: string[]) => {
+          const l = (v.lang || '').toLowerCase();
+          if (!prefixList.some((p) => l.startsWith(p))) return -1;
+          const uri = (v.voiceURI || v.name || '').toLowerCase();
+          let score = 10;
+          if (l === 'en-us' || l === 'he-il' || l === 'iw-il') score += 20;
+          if (v.localService) score += 15; // crisp offline synthesis with zero network jitter
+          if (uri.includes('-x-')) score += 40; // Google modern WaveNet/neural local voices
+          if (uri.includes('neural') || uri.includes('natural') || uri.includes('wavenet')) score += 35;
+          if (uri.includes('compact') || uri.includes('espeak') || uri.includes('pico')) score -= 30;
+          return score;
+        };
+
+        let bestEnIdx = -1;
+        let bestEnScore = -1;
+        let bestHeIdx = -1;
+        let bestHeScore = -1;
+
+        voices.forEach((v, idx) => {
+          const enScore = scoreVoice(v, ['en']);
+          if (enScore > bestEnScore) {
+            bestEnScore = enScore;
+            bestEnIdx = idx;
+          }
+          const heScore = scoreVoice(v, ['he', 'iw']);
+          if (heScore > bestHeScore) {
+            bestHeScore = heScore;
+            bestHeIdx = idx;
+          }
+        });
+
+        if (bestEnIdx >= 0) this.nativeVoiceCache.en = bestEnIdx;
+        if (bestHeIdx >= 0) this.nativeVoiceCache.he = bestHeIdx;
+      } catch {
+        // leave undefined so Android uses system default for locale
+      }
+    }
+    return lang === 'en-US' ? this.nativeVoiceCache.en : this.nativeVoiceCache.he;
+  }
+
   private async speakNativeOrWeb(text: string, lang: 'en-US' | 'he-IL', rate: number) {
     if (typeof window === 'undefined' || !this.speechEnabled) return;
     this.unlockAudio();
 
     if (Capacitor.isNativePlatform()) {
       try {
+        const voiceIndex = await this.resolveBestNativeVoice(lang);
         await TextToSpeech.stop().catch(() => {});
         await TextToSpeech.speak({
           text,
           lang,
           rate,
-          pitch: 1.05,
+          pitch: 1.0,
           volume: 1.0,
+          ...(voiceIndex !== undefined ? { voice: voiceIndex } : {}),
           category: 'ambient',
         });
         return;
@@ -214,12 +263,17 @@ class SoundAndSpeechService {
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = lang;
         utter.rate = rate;
-        utter.pitch = 1.05;
+        utter.pitch = 1.0;
         const voices = window.speechSynthesis.getVoices();
-        const prefix = lang.slice(0, 2);
+        const prefixes = lang === 'he-IL' ? ['he', 'iw'] : ['en'];
         const match =
+          voices.find(
+            (v) =>
+              prefixes.some((p) => v.lang.toLowerCase().startsWith(p)) &&
+              /natural|neural|google|samantha|daniel/i.test(v.name)
+          ) ||
           voices.find((v) => v.lang === lang) ||
-          voices.find((v) => v.lang.startsWith(prefix));
+          voices.find((v) => prefixes.some((p) => v.lang.toLowerCase().startsWith(p)));
         if (match) utter.voice = match;
         window.speechSynthesis.speak(utter);
         return;
@@ -233,18 +287,22 @@ class SoundAndSpeechService {
   }
 
   speakEnglish(text: string, slow = false) {
-    void this.speakNativeOrWeb(text, 'en-US', slow ? 0.65 : 0.94);
+    void this.speakNativeOrWeb(text, 'en-US', slow ? 0.80 : 0.96);
   }
 
   speakHebrew(text: string) {
-    void this.speakNativeOrWeb(text, 'he-IL', 0.96);
+    void this.speakNativeOrWeb(text, 'he-IL', 0.98);
+  }
+
+  speakLetter(letter: string) {
+    void this.speakNativeOrWeb(letter.toLowerCase(), 'en-US', 0.94);
   }
 
   speakPhoneme(phoneme: string) {
     const phonemeMap: Record<string, string> = {
       sh: 'shhh',
-      ch: 'chuh',
-      th: 'thhh',
+      ch: 'ch',
+      th: 'th',
       ee: 'eee',
       oo: 'ooo',
       oa: 'oh',
@@ -252,28 +310,10 @@ class SoundAndSpeechService {
       a_e: 'ay',
       o_e: 'oh',
       i_e: 'eye',
-      c: 'kuh',
-      a: 'ah',
-      t: 'tuh',
-      b: 'buh',
-      d: 'duh',
-      s: 'sss',
-      m: 'mmm',
-      r: 'rrr',
-      p: 'puh',
-      n: 'nnn',
-      f: 'fff',
-      g: 'guh',
-      l: 'lll',
-      h: 'huh',
-      k: 'kuh',
-      e: 'eh',
-      i: 'ih',
-      o: 'aw',
-      u: 'uh',
     };
-    const spoken = phonemeMap[phoneme.toLowerCase()] || phoneme;
-    this.speakEnglish(spoken, true);
+    const key = phoneme.toLowerCase();
+    const spoken = phonemeMap[key] || key;
+    void this.speakNativeOrWeb(spoken, 'en-US', 0.92);
   }
 }
 

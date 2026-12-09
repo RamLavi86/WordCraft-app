@@ -1,7 +1,8 @@
 import type { LearningItem } from '../core/learning/types';
+import { EXPANDED_CURRICULUM_ITEMS } from './wordsExpanded';
 
 /**
- * Curated Season 1 starter pack (Levels 1–6) aligned with CEFR Pre-A1 -> A1
+ * Curated Season 1 curriculum (300+ words across Levels 1–6) aligned with CEFR Pre-A1 -> A1
  * and Israeli Ministry of Education elementary English progression.
  * Hebrew translations are nikud-free per spec §10.3.
  */
@@ -211,7 +212,7 @@ export const CURRICULUM_ITEMS: LearningItem[] = [
     exampleHebrew: 'אמא שלי מחייכת.',
     funFact: 'Mom is spelled the same forwards and backwards!',
     funFactHebrew: 'באנגלית mom נכתב אותו דבר משני הכיוונים!',
-    iconKey: 'family',
+    iconKey: 'mom',
   },
   {
     id: 'w_dad',
@@ -228,7 +229,7 @@ export const CURRICULUM_ITEMS: LearningItem[] = [
     exampleHebrew: 'אבא שלי עוזר לי לבנות.',
     funFact: 'Dad starts and ends with the letter d.',
     funFactHebrew: 'המילה dad מתחילה ומסתיימת באות d.',
-    iconKey: 'family',
+    iconKey: 'dad',
   },
   {
     id: 'w_home',
@@ -768,7 +769,7 @@ export const CURRICULUM_ITEMS: LearningItem[] = [
     exampleHebrew: 'אור המילים מגרש את ערפל השקט.',
     funFact: 'Every single English word you master adds Word Light to Lexi Isles.',
     funFactHebrew: 'כל מילה שאתם לומדים מוסיפה אור מילים לאיים.',
-    iconKey: 'lamp',
+    iconKey: 'light',
   },
 
   // === Sight Words ===
@@ -821,6 +822,7 @@ export const CURRICULUM_ITEMS: LearningItem[] = [
     exampleHebrew: 'אתם יכולים לבנות גשר!',
     funFact: 'Wordsmiths say "I can!" before every new adventure.',
     funFactHebrew: 'חרשי מילים אומרים "I can!" לפני כל הרפתקה.',
-    iconKey: 'star',
+    iconKey: 'can',
   },
+  ...EXPANDED_CURRICULUM_ITEMS,
 ];

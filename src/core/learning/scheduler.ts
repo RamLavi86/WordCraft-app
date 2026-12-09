@@ -113,13 +113,21 @@ export function selectPracticeBatch(
 
   const pickDistractors = (target: LearningItem, distCount: number): LearningItem[] => {
     const out: LearningItem[] = [];
-    // Include confusable pairs once the item has been introduced
+    const usedIcons = new Set<string>([target.iconKey]);
+
+    // Include confusable pairs once the item has been introduced (provided visuals stay distinct)
     const p = progressMap[target.id];
     if (p && p.totalAttempts >= 1) {
       for (const cid of target.confusables) {
         const cItem = itemsById[cid];
-        if (cItem && cItem.id !== target.id && out.length < distCount) {
+        if (
+          cItem &&
+          cItem.id !== target.id &&
+          !usedIcons.has(cItem.iconKey) &&
+          out.length < distCount
+        ) {
           out.push(cItem);
+          usedIcons.add(cItem.iconKey);
         }
       }
     }
@@ -128,13 +136,31 @@ export function selectPracticeBatch(
         (it) =>
           it.id !== target.id &&
           !out.some((o) => o.id === it.id) &&
+          !usedIcons.has(it.iconKey) &&
           Math.abs(it.level - target.level) <= 1
       )
       .sort((a, b) => deterministicScoreSort(a.id, b.id, seed + target.english.length));
 
     for (const candidate of pool) {
       if (out.length >= distCount) break;
+      if (usedIcons.has(candidate.iconKey)) continue;
       out.push(candidate);
+      usedIcons.add(candidate.iconKey);
+    }
+
+    // Fallback across all levels if needed to reach distCount distinct pictures
+    if (out.length < distCount) {
+      for (const candidate of combinedItems) {
+        if (out.length >= distCount) break;
+        if (
+          candidate.id !== target.id &&
+          !out.some((o) => o.id === candidate.id) &&
+          !usedIcons.has(candidate.iconKey)
+        ) {
+          out.push(candidate);
+          usedIcons.add(candidate.iconKey);
+        }
+      }
     }
     return out;
   };

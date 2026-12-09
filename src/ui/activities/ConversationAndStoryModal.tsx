@@ -7,6 +7,7 @@ import type {
   LearningEvent,
   StoryDefinition,
 } from '../../core/learning/types';
+import { CURRICULUM_ITEMS } from '../../content/words';
 import { soundService } from '../../services/audio';
 import { MixedText } from '../components/MixedText';
 import { WordIllustration } from '../components/WordIllustration';
@@ -215,7 +216,11 @@ export const StoryReaderModal: React.FC<StoryReaderModalProps> = ({
               <div className="p-6 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-4 text-center">
                 <div className="flex justify-center gap-4">
                   <WordIllustration
-                    iconKey={page.targetWordIds[1]?.replace('w_', '') || 'ship'}
+                    iconKey={
+                      CURRICULUM_ITEMS.find((it) => it.id === page.targetWordIds[1])?.iconKey ||
+                      CURRICULUM_ITEMS.find((it) => it.id === page.targetWordIds[0])?.iconKey ||
+                      'ship'
+                    }
                     size={72}
                   />
                 </div>

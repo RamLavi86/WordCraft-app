@@ -33,6 +33,12 @@ jobs:
       - name: Build web assets and sync Capacitor Android
         run: npm run build && npx cap sync android
 
+      - name: Cache Android debug keystore
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: android-debug-keystore-v1
+
       - name: Build Android APK
         working-directory: android
         run: chmod +x gradlew && ./gradlew assembleDebug

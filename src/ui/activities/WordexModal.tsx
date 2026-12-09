@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Award, Flame, Map, Volume2, X } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { Award, Flame, Map, Search, Volume2, X } from 'lucide-react';
 import { ACHIEVEMENTS } from '../../content/quests';
 import type {
   ChildProfile,
@@ -29,8 +29,22 @@ export const WordexModal: React.FC<WordexModalProps> = ({
 }) => {
   const [tab, setTab] = useState<'cards' | 'lanterns' | 'trophies'>('cards');
   const [flippedId, setFlippedId] = useState<string | null>(null);
+  const [levelFilter, setLevelFilter] = useState<'all' | 1 | 2 | 3 | 4 | 5 | 6>('all');
+  const [searchQuery, setSearchQuery] = useState('');
 
-  const combinedItems = [...items, ...(profile.customWords || [])];
+  const combinedItems = useMemo(
+    () => [...items, ...(profile.customWords || [])],
+    [items, profile.customWords]
+  );
+
+  const filteredItems = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return combinedItems.filter((it) => {
+      if (levelFilter !== 'all' && it.level !== levelFilter) return false;
+      if (!q) return true;
+      return it.english.toLowerCase().includes(q) || it.hebrew.includes(q);
+    });
+  }, [combinedItems, levelFilter, searchQuery]);
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3 pt-[max(12px,env(safe-area-inset-top))] pb-[max(12px,env(safe-area-inset-bottom))]">
@@ -71,10 +85,39 @@ export const WordexModal: React.FC<WordexModalProps> = ({
           </button>
         </div>
 
-        <div className="p-6 overflow-y-auto space-y-6">
+        <div className="p-4 sm:p-6 overflow-y-auto space-y-4">
           {tab === 'cards' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-              {combinedItems.map((item) => {
+            <>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50 p-3 rounded-2xl border border-slate-200">
+                <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+                  {(['all', 1, 2, 3, 4, 5, 6] as const).map((lvl) => (
+                    <button
+                      key={lvl}
+                      onClick={() => setLevelFilter(lvl)}
+                      className={`px-2.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-colors ${
+                        levelFilter === lvl
+                          ? 'bg-sky-600 text-white'
+                          : 'bg-white text-slate-700 border border-slate-200'
+                      }`}
+                    >
+                      {lvl === 'all' ? `הכל (${combinedItems.length})` : `רמה ${lvl}`}
+                    </button>
+                  ))}
+                </div>
+                <div className="relative min-w-[180px]">
+                  <Search className="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="חפשו מילה בעברית או באנגלית..."
+                    className="w-full bg-white border border-slate-200 rounded-xl pr-9 pl-3 py-1.5 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                {filteredItems.map((item) => {
                 const prog = progressMap[item.id];
                 const stage = prog?.stage || 'new';
                 const tierColor =
@@ -145,7 +188,8 @@ export const WordexModal: React.FC<WordexModalProps> = ({
                   </div>
                 );
               })}
-            </div>
+              </div>
+            </>
           )}
 
           {tab === 'lanterns' && (

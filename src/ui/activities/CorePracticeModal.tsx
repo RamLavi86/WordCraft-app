@@ -17,6 +17,7 @@ import type {
   ScaffoldingLevel,
 } from '../../core/learning/types';
 import { soundService, startOnDeviceSpeechCheck } from '../../services/audio';
+import { CURRICULUM_ITEMS } from '../../content/words';
 import { MixedText } from '../components/MixedText';
 import { WordIllustration } from '../components/WordIllustration';
 
@@ -90,8 +91,24 @@ export const CorePracticeModal: React.FC<CorePracticeModalProps> = ({
 
   const choices = useMemo(() => {
     const count = scaffolding === 'high' ? 2 : 3;
-    const all = [targetItem, ...distractors.slice(0, count)];
-    return shuffleDeterministic(all, targetItem.id + profile.id);
+    const picked: LearningItem[] = [targetItem];
+    const usedIcons = new Set<string>([targetItem.iconKey]);
+
+    for (const d of distractors) {
+      if (picked.length >= count + 1) break;
+      if (d.id === targetItem.id || usedIcons.has(d.iconKey)) continue;
+      picked.push(d);
+      usedIcons.add(d.iconKey);
+    }
+    if (picked.length < count + 1) {
+      for (const fallback of CURRICULUM_ITEMS) {
+        if (picked.length >= count + 1) break;
+        if (fallback.id === targetItem.id || usedIcons.has(fallback.iconKey)) continue;
+        picked.push(fallback);
+        usedIcons.add(fallback.iconKey);
+      }
+    }
+    return shuffleDeterministic(picked, targetItem.id + profile.id);
   }, [targetItem, distractors, scaffolding, profile.id]);
 
   useEffect(() => {
@@ -179,7 +196,7 @@ export const CorePracticeModal: React.FC<CorePracticeModalProps> = ({
 
   const handleTilePick = (tile: { id: string; ch: string }) => {
     if (solved || placedIds.includes(tile.id)) return;
-    soundService.speakPhoneme(tile.ch);
+    soundService.speakLetter(tile.ch);
     const next = [...placedIds, tile.id];
     setPlacedIds(next);
 

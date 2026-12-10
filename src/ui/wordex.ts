@@ -6,7 +6,10 @@ import { btn, en, h } from './dom';
 
 /** The Wordex: collected word cards (bronze → silver → gold), this week's lanterns and trophies. */
 export function wordex(host: HTMLElement, engine: LearningEngine, lanternDays: string[], achievements: string[], onClose: () => void) {
-  const cards = engine.words.map((w) => {
+  // collected cards first (best tier first), then the ones still to find
+  const rank = { gold: 0, silver: 1, bronze: 2, none: 3 } as const;
+  const ordered = [...engine.words].sort((a, b) => rank[cardTier(engine.progress(a.id))] - rank[cardTier(engine.progress(b.id))]);
+  const cards = ordered.map((w) => {
     const tier = cardTier(engine.progress(w.id));
     const c = h('div.wcard', { class: tier }, h('div.e', null, tier === 'none' ? '❔' : w.emoji), tier === 'none' ? '' : en(w.en), h('div', { style: { fontSize: '14px', color: '#6b5b85' } }, tier === 'none' ? '' : w.he));
     if (tier !== 'none')
@@ -36,7 +39,7 @@ export function wordex(host: HTMLElement, engine: LearningEngine, lanternDays: s
       'div.panel',
       { style: { width: 'min(1000px, 96vw)' } },
       btn('✕', () => (ov.remove(), onClose()), 'small ghost close'),
-      h('h2', null, en('Wordex'), ` · ${collected} / ${cards.length}`),
+      h('h2', null, en(`Wordex · ${collected} / ${cards.length}`)),
       h('div.sub', null, 'כל מילה היא קלף: ארד ← כסף ← זהב ככל שלומדים אותה טוב יותר. לחצו על קלף כדי לשמוע.'),
       h('div.lanterns', null, ...days),
       h('div.trophies', null, ...ACHIEVEMENTS.map((a) => h('div.trophy', { class: achievements.includes(a.id) ? '' : 'locked' }, `${a.emoji} `, en(a.en)))),

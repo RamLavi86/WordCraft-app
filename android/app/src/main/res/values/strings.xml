@@ -1,7 +1,0 @@
-<?xml version='1.0' encoding='utf-8'?>
-<resources>
-    <string name="app_name">WordCraft Island</string>
-    <string name="title_activity_main">WordCraft Island</string>
-    <string name="package_name">com.wordcraftisland.app</string>
-    <string name="custom_url_scheme">com.wordcraftisland.app</string>
-</resources>

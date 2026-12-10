@@ -1,218 +1,95 @@
-import type {
-  AbilityProgress,
-  AbilityType,
-  ActivityType,
-  ItemProgress,
-  LearningEvent,
-  LearningItem,
-  MasteryStage,
-} from './types';
+import type { Ability, AbilityProgress, ItemProgress, LearningEvent, MasteryState } from './types';
+import { ABILITIES } from './types';
 
-export const DAY_MS = 86_400_000;
-export const LEITNER_INTERVAL_DAYS: Record<1 | 2 | 3 | 4 | 5, number> = {
-  1: 0.25, // 6 hours
-  2: 1,
-  3: 3,
-  4: 7,
-  5: 14,
-};
+const DAY = 24 * 60 * 60 * 1000;
+const MIN = 60 * 1000;
 
-export function toDateKey(timestampMs: number): string {
-  const d = new Date(timestampMs);
-  const year = d.getUTCFullYear();
-  const month = String(d.getUTCMonth() + 1).padStart(2, '0');
-  const day = String(d.getUTCDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
+/** Leitner review intervals in days, indexed by box. Box 5 = mastered. */
+export const BOX_INTERVAL_DAYS = [0, 1, 3, 7, 14, 30];
+
+/** A review counts as "on time" if it happens up to 6 hours before it is due. */
+const DUE_GRACE = 6 * 60 * 60 * 1000;
+
+export function dayKey(ts: number): string {
+  const d = new Date(ts);
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${d.getFullYear()}-${m}-${day}`;
 }
 
-export function activityToAbility(activity: ActivityType): AbilityType {
-  switch (activity) {
-    case 'listen_and_tap':
-      return 'recognition';
-    case 'picture_to_word':
-    case 'word_to_picture':
-    case 'blend_it':
-    case 'story_pages':
-      return 'reading';
-    case 'word_crafting':
-    case 'say_it':
-      return 'production';
-    case 'conversation':
-    case 'build_to_spec':
-      return 'application';
-  }
-}
-
-function emptyAbilities(): Record<AbilityType, AbilityProgress> {
-  return {
-    recognition: { attempts: 0, correct: 0, lastTimestamp: 0, mastered: false },
-    reading: { attempts: 0, correct: 0, lastTimestamp: 0, mastered: false },
-    production: { attempts: 0, correct: 0, lastTimestamp: 0, mastered: false },
-    application: { attempts: 0, correct: 0, lastTimestamp: 0, mastered: false },
-  };
+export function emptyAbility(now: number): AbilityProgress {
+  return { box: 0, due: now, correctDays: [], seen: 0, correct: 0, lastTs: 0 };
 }
 
 /**
- * Pure, deterministic derivation of an item's mastery state and 4-ability breakdown
- * from the append-only LearningEvent log (§5.3 & §9.3).
+ * Apply one event to an ability's progress. Pure: returns a new object.
+ * - Unaided correct when due: move up one box.
+ * - Correct but early: no promotion (prevents cramming from inflating mastery).
+ * - Correct with hints: stays in its box, comes back soon.
+ * - Wrong: drops to box 1 (or 0), comes back within the session.
  */
-export function computeItemProgress(
-  itemId: string,
-  events: readonly LearningEvent[],
-  nowMs: number = Date.now(),
-  requiresProduction: boolean = true
-): ItemProgress {
-  const itemEvents = events
-    .filter((e) => e.itemId === itemId)
-    .slice()
-    .sort((a, b) => a.timestamp - b.timestamp);
+export function applyEvent(prev: AbilityProgress, ev: LearningEvent): AbilityProgress {
+  const p: AbilityProgress = { ...prev, correctDays: [...prev.correctDays] };
+  const now = ev.ts;
+  p.seen += 1;
+  p.lastTs = now;
 
-  const abilities = emptyAbilities();
-  let leitnerBox: 1 | 2 | 3 | 4 | 5 = 1;
-  let introducedAt: number | null = null;
-  let knownAt: number | null = null;
-  let lastReviewedAt: number | null = null;
-  let totalAttempts = 0;
-  let totalCorrect = 0;
-  const distinctDaySet = new Set<string>();
-  const activitySet = new Set<ActivityType>();
-
-  for (const ev of itemEvents) {
-    if (introducedAt === null) {
-      introducedAt = ev.timestamp;
+  if (ev.correct && ev.hintsUsed === 0) {
+    p.correct += 1;
+    const dk = dayKey(now);
+    if (!p.correctDays.includes(dk)) {
+      p.correctDays.push(dk);
+      if (p.correctDays.length > 12) p.correctDays.shift();
     }
-    lastReviewedAt = ev.timestamp;
-    totalAttempts += 1;
-
-    const ability = ev.ability || activityToAbility(ev.activityType);
-    const ab = abilities[ability];
-    ab.attempts += 1;
-    ab.lastTimestamp = ev.timestamp;
-
-    if (ev.correct) {
-      totalCorrect += 1;
-      ab.correct += 1;
-      distinctDaySet.add(toDateKey(ev.timestamp));
-      activitySet.add(ev.activityType);
-
-      // Production & application give stronger evidence than recognition alone
-      const isStrongRecall = ability === 'production' || ability === 'application';
-      if (ev.hintsUsed === 0) {
-        leitnerBox = Math.min(5, leitnerBox + (isStrongRecall ? 1 : 1)) as 1 | 2 | 3 | 4 | 5;
-      }
-      if (ab.correct >= 2 && ab.correct / ab.attempts >= 0.65) {
-        ab.mastered = true;
-      }
-    } else {
-      leitnerBox = Math.max(1, leitnerBox - 1) as 1 | 2 | 3 | 4 | 5;
+    const onTime = p.box === 0 || now >= p.due - DUE_GRACE;
+    if (onTime) {
+      p.box = Math.min(5, p.box + 1);
+      p.due = now + BOX_INTERVAL_DAYS[p.box] * DAY;
     }
-
-    const hasProduction = !requiresProduction || abilities.production.correct >= 1;
-    if (
-      knownAt === null &&
-      distinctDaySet.size >= 3 &&
-      activitySet.size >= 2 &&
-      hasProduction
-    ) {
-      knownAt = ev.timestamp;
-    }
-  }
-
-  let stage: MasteryStage = 'new';
-  if (totalAttempts === 0) {
-    stage = 'new';
-  } else if (totalCorrect === 0 && totalAttempts <= 2) {
-    stage = 'introduced';
+  } else if (ev.correct) {
+    p.due = p.box === 0 ? now + 3 * MIN : now + DAY;
   } else {
-    stage = 'learning';
-    if (knownAt !== null) {
-      stage = 'known';
-      // Mastered: still answered correctly after a 14+ day gap since becoming known
-      const postKnownMastered = itemEvents.some(
-        (ev) => ev.correct && ev.timestamp - knownAt! >= 14 * DAY_MS
-      );
-      if (postKnownMastered) {
-        stage = 'mastered';
-      }
-    }
+    p.box = p.box >= 2 ? 1 : 0;
+    p.due = now + 2 * MIN;
   }
-
-  const intervalDays = LEITNER_INTERVAL_DAYS[leitnerBox];
-  const nextReviewAt =
-    lastReviewedAt !== null ? lastReviewedAt + intervalDays * DAY_MS : nowMs;
-
-  return {
-    itemId,
-    stage,
-    leitnerBox,
-    introducedAt,
-    knownAt,
-    lastReviewedAt,
-    nextReviewAt,
-    totalAttempts,
-    totalCorrect,
-    distinctDays: Array.from(distinctDaySet),
-    activityTypesUsed: Array.from(activitySet),
-    abilities,
-  };
+  return p;
 }
 
-export function buildProgressMap(
-  items: readonly LearningItem[],
-  events: readonly LearningEvent[],
-  nowMs: number = Date.now()
-): Record<string, ItemProgress> {
-  const map: Record<string, ItemProgress> = {};
-  for (const item of items) {
-    const requiresProd = item.kind === 'word' || item.kind === 'sight_word';
-    map[item.id] = computeItemProgress(item.id, events, nowMs, requiresProd);
-  }
-  return map;
+export function isAbilityKnown(a: AbilityProgress | undefined): boolean {
+  return !!a && a.correctDays.length >= 3;
 }
 
-export interface FourAbilitySummary {
-  recognitionKnown: number;
-  readingKnown: number;
-  productionKnown: number;
-  applicationKnown: number;
-  fullyKnownWords: number;
-  masteredWords: number;
-  totalTracked: number;
+export function isAbilityMastered(a: AbilityProgress | undefined): boolean {
+  return !!a && a.box >= 5;
 }
 
 /**
- * Computes separate word counts per ability (§5.3).
- * Never conflates picture recognition with reading, spelling, or application.
+ * Overall item state (spec 5.3):
+ * known    = unaided-correct on 3+ separate days, in at least 2 different abilities.
+ * mastered = known, and at least one ability survived a 14-day gap (box 5).
  */
-export function getFourAbilitySummary(
-  items: readonly LearningItem[],
-  progressMap: Record<string, ItemProgress>
-): FourAbilitySummary {
-  let recognitionKnown = 0;
-  let readingKnown = 0;
-  let productionKnown = 0;
-  let applicationKnown = 0;
-  let fullyKnownWords = 0;
-  let masteredWords = 0;
+export function itemState(ip: ItemProgress | undefined): MasteryState {
+  if (!ip || ip.introducedAt === null) return 'new';
+  const abilities = ABILITIES.map((a) => ip.abilities[a]).filter(Boolean) as AbilityProgress[];
+  const anyCorrect = abilities.some((a) => a.correct > 0);
+  if (!anyCorrect) return 'introduced';
+  const days = new Set<string>();
+  abilities.forEach((a) => a.correctDays.forEach((d) => days.add(d)));
+  const abilitiesWithCorrect = abilities.filter((a) => a.correct > 0).length;
+  const known = days.size >= 3 && abilitiesWithCorrect >= 2;
+  if (!known) return 'learning';
+  return abilities.some((a) => a.box >= 5) ? 'mastered' : 'known';
+}
 
-  for (const item of items) {
-    const p = progressMap[item.id];
-    if (!p) continue;
-    if (p.abilities.recognition.mastered) recognitionKnown += 1;
-    if (p.abilities.reading.mastered) readingKnown += 1;
-    if (p.abilities.production.mastered) productionKnown += 1;
-    if (p.abilities.application.mastered) applicationKnown += 1;
-    if (p.stage === 'known' || p.stage === 'mastered') fullyKnownWords += 1;
-    if (p.stage === 'mastered') masteredWords += 1;
-  }
+/** Word-card tier shown to the child: bronze → silver → gold as mastery grows. */
+export function cardTier(ip: ItemProgress | undefined): 'none' | 'bronze' | 'silver' | 'gold' {
+  const s = itemState(ip);
+  if (s === 'new') return 'none';
+  if (s === 'introduced' || s === 'learning') return 'bronze';
+  if (s === 'known') return 'silver';
+  return 'gold';
+}
 
-  return {
-    recognitionKnown,
-    readingKnown,
-    productionKnown,
-    applicationKnown,
-    fullyKnownWords,
-    masteredWords,
-    totalTracked: items.length,
-  };
+export function abilityOf(ip: ItemProgress | undefined, a: Ability): AbilityProgress | undefined {
+  return ip?.abilities[a];
 }

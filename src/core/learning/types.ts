@@ -1,282 +1,87 @@
-export type AbilityType = 'recognition' | 'reading' | 'production' | 'application';
+// Pure learning-engine types. No DOM, no Three.js: this module must stay testable in Node.
 
-export type MasteryStage = 'new' | 'introduced' | 'learning' | 'known' | 'mastered';
+/** The four abilities tracked separately for every word (spec 5.3). */
+export type Ability = 'recognition' | 'reading' | 'production' | 'application';
+export const ABILITIES: Ability[] = ['recognition', 'reading', 'production', 'application'];
 
 export type ActivityType =
-  | 'listen_and_tap'
-  | 'picture_to_word'
-  | 'word_to_picture'
-  | 'blend_it'
-  | 'word_crafting'
-  | 'say_it'
-  | 'conversation'
-  | 'build_to_spec'
-  | 'story_pages';
+  | 'listen_tap' // hear the word, tap the picture        -> recognition
+  | 'blend_it' // decode letters, choose the picture      -> reading
+  | 'word_craft' // spell the word from letter blocks     -> production
+  | 'conversation'; // use the word in a dialogue choice  -> application
 
-export type SkillType =
-  | 'letter_recognition'
-  | 'phonics_decoding'
-  | 'listening_vocab'
-  | 'reading_vocab'
-  | 'sight_words'
-  | 'spelling'
-  | 'sentence_understanding'
-  | 'reading_comprehension'
-  | 'speaking';
+export const ACTIVITY_ABILITY: Record<ActivityType, Ability> = {
+  listen_tap: 'recognition',
+  blend_it: 'reading',
+  word_craft: 'production',
+  conversation: 'application',
+};
 
-export type ScaffoldingLevel = 'high' | 'medium' | 'minimal';
-
-export interface LearningItem {
-  id: string;
-  english: string;
-  hebrew: string;
-  ipa: string;
-  level: 1 | 2 | 3 | 4 | 5 | 6;
-  topic:
-    | 'family'
-    | 'food'
-    | 'animals'
-    | 'colours'
-    | 'numbers'
-    | 'home'
-    | 'nature'
-    | 'tools'
-    | 'sea'
-    | 'prepositions'
-    | 'verbs'
-    | 'phonics'
-    | 'sight'
-    | 'custom';
-  kind: 'word' | 'letter' | 'sight_word' | 'phrase';
-  phonics: string[];
-  phonemes: string[];
-  confusables: string[];
-  example: string;
-  exampleHebrew: string;
-  funFact: string;
-  funFactHebrew: string;
-  iconKey: string;
-  craftable?: {
-    recipeName: string;
-    recipeHebrew: string;
-    rewardBlock?: BlockType;
-    rewardItemId?: string;
-  };
+export interface CraftInfo {
+  gives: string; // block or item id produced when crafted
+  count: number;
 }
 
+export interface WordItem {
+  id: string;
+  en: string;
+  he: string;
+  emoji: string;
+  level: number;
+  topic: string;
+  phonics: string[];
+  confusables?: string[];
+  craft?: CraftInfo;
+  sentence?: string;
+}
+
+/** Immutable record of one learning interaction (spec 9.3). */
 export interface LearningEvent {
-  eventId: string;
+  id: string;
   profileId: string;
-  timestamp: number; // ms epoch
+  ts: number;
   itemId: string;
-  skill: SkillType;
-  ability: AbilityType;
-  activityType: ActivityType;
-  difficulty: 1 | 2 | 3;
+  ability: Ability;
+  activity: ActivityType;
+  difficulty: Difficulty;
   correct: boolean;
   responseMs: number;
   hintsUsed: number;
   attempt: number;
-  userInput?: string;
-  expectedInput?: string;
   sessionId: string;
+  /** What the child actually gave when wrong (a word id, or a spelling). */
+  given?: string;
 }
 
+export type Difficulty = 1 | 2 | 3;
+
 export interface AbilityProgress {
-  attempts: number;
+  box: number; // Leitner box 0..5 (5 = mastered)
+  due: number; // epoch ms when next review is due
+  correctDays: string[]; // distinct YYYY-MM-DD days with an unaided correct answer
+  seen: number;
   correct: number;
-  lastTimestamp: number;
-  mastered: boolean;
+  lastTs: number;
 }
 
 export interface ItemProgress {
   itemId: string;
-  stage: MasteryStage;
-  leitnerBox: 1 | 2 | 3 | 4 | 5;
   introducedAt: number | null;
-  knownAt: number | null;
-  lastReviewedAt: number | null;
-  nextReviewAt: number;
-  totalAttempts: number;
-  totalCorrect: number;
-  distinctDays: string[];
-  activityTypesUsed: ActivityType[];
-  abilities: Record<AbilityType, AbilityProgress>;
+  abilities: Partial<Record<Ability, AbilityProgress>>;
 }
 
-export type BlockType =
-  | 'grass'
-  | 'stone'
-  | 'oak'
-  | 'terracotta'
-  | 'glass'
-  | 'sand'
-  | 'lantern'
-  | 'blossom'
-  | 'water'
-  | 'bouncy';
+export type MasteryState = 'new' | 'introduced' | 'learning' | 'known' | 'mastered';
 
-export interface PlacedVoxel {
-  x: number;
-  y: number;
-  z: number;
-  type: BlockType;
-}
-
-export interface ChildProfile {
-  id: string;
-  nickname: string;
-  avatarId: 'owl' | 'fox' | 'turtle' | 'spark';
-  birthYear: number;
-  createdAt: number;
-  currentLevel: 1 | 2 | 3 | 4 | 5 | 6;
-  skillLevels: Partial<Record<SkillType, number>>;
-  speakingEnabled: boolean;
-  dyslexiaSupport: boolean;
-  dailyLimitMinutes: number;
-  bedtimeHour: number; // 20 = 20:00
-  xp: number;
-  wordsmithLevel: number;
-  petUnlocked: boolean;
-  petName: string;
-  bridgeBuilt: boolean;
-  bridgeSlotsFilled: number[]; // indices 0..3
-  craftedItems: string[];
-  completedQuests: string[];
-  achievements: string[];
-  lanternsLitDates: string[]; // YYYY-MM-DD
-  milestones: string[];
-  inventory: Record<BlockType, number>;
-  customBuildBlocks: PlacedVoxel[];
-  customWords: LearningItem[];
-  todayMinutesPlayed: number;
-  lastPlayDate: string;
-}
-
-export interface FamilyGoal {
-  id: string;
-  titleHebrew: string;
-  titleEnglish: string;
-  targetMasteredWords: number;
-  rewardTextHebrew: string;
-  rewardTextEnglish: string;
-}
-
-export interface SessionSummary {
-  sessionId: string;
+export interface LearnerState {
   profileId: string;
-  startedAt: number;
-  endedAt: number;
-  durationMinutes: number;
-  dateKey: string;
-}
-
-export interface ErrorPatternDetection {
-  patternId:
-    | 'b_d_reversal'
-    | 'dropped_digraph'
-    | 'vowel_confusion'
-    | 'first_letter_guessing'
-    | 'word_to_sentence_gap';
-  titleHebrew: string;
-  titleEnglish: string;
-  descriptionHebrew: string;
-  descriptionEnglish: string;
-  examples: string[];
-  remediationSkill: SkillType;
-  suggestedTags: string[];
-  occurrenceCount: number;
-}
-
-export interface FamilyState {
-  parentPin: string;
-  parentEmail: string;
-  reportLanguage: 'he' | 'en';
-  reportTime: string;
-  goal: FamilyGoal;
-  activeProfileId: string | null;
-  children: ChildProfile[];
-  events: LearningEvent[];
-  sessions: SessionSummary[];
-}
-
-export interface QuestStep {
-  id: string;
-  descriptionHebrew: string;
-  descriptionEnglish: string;
-  activityType: ActivityType;
-  targetItemIds: string[];
-}
-
-export interface QuestDefinition {
-  id: string;
-  island: 'home' | 'farm';
-  npcId: 'tiko' | 'granny' | 'mira' | 'quill';
-  titleHebrew: string;
-  titleEnglish: string;
-  storyHebrew: string;
-  storyEnglish: string;
-  minLevel: number;
-  steps: QuestStep[];
-  rewardXp: number;
-  rewardBlocks: Partial<Record<BlockType, number>>;
-  unlocksPet?: boolean;
-  unlocksBridge?: boolean;
-}
-
-export interface DialogueChoice {
-  id: string;
-  english: string;
-  hebrewHint: string;
-  itemId: string;
-  nextNodeId: string | null;
-  isPreferred?: boolean;
-  responseEnglish: string;
-  responseHebrew: string;
-}
-
-export interface DialogueNode {
-  id: string;
-  speakerName: string;
-  speakerHebrew: string;
-  promptEnglish: string;
-  promptHebrew: string;
-  choices: DialogueChoice[];
-}
-
-export interface CharacterConversation {
-  id: string;
-  npcId: 'granny' | 'mira' | 'quill' | 'tiko';
-  titleEnglish: string;
-  titleHebrew: string;
-  minLevel: number;
-  maxLevel: number;
-  nodes: Record<string, DialogueNode>;
-  startNodeId: string;
-}
-
-export interface StoryPage {
-  pageNumber: number;
-  text: string;
-  hebrewSupport: string;
-  targetWordIds: string[];
-  sceneKey: string;
-}
-
-export interface StoryQuestion {
-  id: string;
-  questionEnglish: string;
-  questionHebrew: string;
-  options: string[];
-  correctIndex: number;
-  targetItemId: string;
-}
-
-export interface StoryDefinition {
-  id: string;
-  titleEnglish: string;
-  titleHebrew: string;
+  ageYears: number;
+  /** Curriculum level the child is working at (placement or parent override). */
   level: number;
-  pages: StoryPage[];
-  questions: StoryQuestion[];
+  difficulty: Record<Ability, Difficulty>;
+  /** When each ability's difficulty last changed; adaptivity only looks at events after it. */
+  difficultyChangedAt: Record<Ability, number>;
+  items: Record<string, ItemProgress>;
+  events: LearningEvent[];
+  /** Per-session accuracy history used by adaptivity, newest last. */
+  sessionAccuracy: number[];
 }

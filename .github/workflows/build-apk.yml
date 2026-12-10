@@ -1,0 +1,66 @@
+name: Build WordCraft Island APK
+
+on:
+  push:
+    branches: [claude-app]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate content
+        run: npm run validate-content
+
+      - name: Learning engine tests
+        run: npm test
+
+      - name: Build web game
+        run: npm run build
+
+      - name: Copy game into the Android project
+        run: npx cap sync android
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build APK
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+
+      - name: Name the APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk "WordCraft-Island-${{ github.run_number }}.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WordCraft-Island-APK-${{ github.run_number }}
+          path: WordCraft-Island-${{ github.run_number }}.apk
+          if-no-files-found: error
+
+      # A release per build gives a stable download link that works from the tablet's browser.
+      - name: Publish as a GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: WordCraft Island build ${{ github.run_number }}
+          body: Install WordCraft-Island-${{ github.run_number }}.apk on the tablet. It updates the previous version and keeps progress.
+          files: WordCraft-Island-${{ github.run_number }}.apk
+          prerelease: true
+
+permissions:
+  contents: write

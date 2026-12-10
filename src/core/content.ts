@@ -53,8 +53,10 @@ export function phonemeTiles(word: string): string[] {
 /** Words a child can decode letter-by-letter: CVC and simple digraph/long-vowel words, max 5 letters. */
 export function isDecodable(w: WordItem): boolean {
   if (w.phonics.includes('sight') || w.en.length > 5) return false;
-  const tags = ['cvc', 'digraph_sh', 'digraph_ck', 'digraph_th', 'long_ee', 'short_a', 'short_e', 'short_i', 'short_o', 'short_u', 'blend_st', 'blend_fr', 'blend_br', 'blend_bl', 'blend_mp', 'blend_nd'];
-  return w.phonics.some((p) => tags.includes(p)) && !w.phonics.some((p) => ['a_e', 'i_e', 'o_e', 'r_controlled', 'dge'].includes(p));
+  if (/e$/.test(w.en) && !/ee$/.test(w.en)) return false; // silent e is not decodable yet
+  if (/(.)\1/.test(w.en) && !/(ee|oo)/.test(w.en)) return false; // double letters (apple) come later
+  const ok = ['cvc', 'digraph_sh', 'digraph_ck', 'digraph_th', 'long_ee', 'blend_st', 'blend_fr', 'blend_br', 'blend_bl', 'blend_mp', 'blend_nd'];
+  return w.phonics.some((p) => ok.includes(p)) && !w.phonics.some((p) => ['a_e', 'i_e', 'o_e', 'r_controlled', 'dge'].includes(p));
 }
 
 /** Words suitable for spelling by letter blocks at a given difficulty. */

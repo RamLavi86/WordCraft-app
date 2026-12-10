@@ -40,6 +40,9 @@ describe('content', () => {
   it('treats sight words as not decodable', () => {
     expect(isDecodable(WORDS.find((w) => w.en === 'cat')!)).toBe(true);
     expect(isDecodable(WORDS.find((w) => w.en === 'yellow')!)).toBe(false);
+    expect(isDecodable(WORDS.find((w) => w.en === 'apple')!)).toBe(false);
+    expect(isDecodable(WORDS.find((w) => w.en === 'ship')!)).toBe(true);
+    expect(isDecodable(WORDS.find((w) => w.en === 'cake')!)).toBe(false);
   });
 });
 

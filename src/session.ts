@@ -355,7 +355,7 @@ export class Session {
         new Promise<WordItem | null>((resolve) => {
           const cards = recipes.map((w) => {
             const out = BLOCKS[Object.values(B).find((id) => BLOCKS[id]?.key === w.craft!.gives) ?? -1];
-            const c = h('div.recipe', { class: w.craft!.gives === 'key' && s?.kind === 'craft_key' ? 'goal' : '' }, h('div.e', null, w.emoji), en(w.en), h('div.gives', null, `→ ${out ? `${out.emoji} ×${w.craft!.count}` : '🔑'}`));
+            const c = h('div.recipe', { class: w.craft!.gives === 'key' && s?.kind === 'craft_key' ? 'goal' : '' }, h('div.e', null, w.emoji), en(w.en), h('div.gives', null, en(`→ ${out ? `${out.emoji} ×${w.craft!.count}` : '🔑'}`)));
             c.addEventListener('click', () => {
               ov.remove();
               resolve(w);

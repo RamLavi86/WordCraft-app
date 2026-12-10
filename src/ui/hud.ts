@@ -153,7 +153,8 @@ export class Hud {
         continue;
       }
       const p = this.game.screenPos(who as 'tiko');
-      b.el.style.left = `${Math.max(120, Math.min(window.innerWidth - 120, p.x))}px`;
+      const half = b.el.offsetWidth / 2 + 8;
+      b.el.style.left = `${Math.max(half, Math.min(window.innerWidth - half, p.x))}px`;
       b.el.style.top = `${Math.max(150, p.y)}px`;
       b.el.style.opacity = p.visible ? '1' : '0';
     }

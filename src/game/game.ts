@@ -543,6 +543,10 @@ export class Game {
     const h = this.container.clientHeight || window.innerHeight;
     this.renderer.setSize(w, h);
     this.camera.aspect = w / h;
+    // Portrait: a taller field of view and a slightly farther camera keep enough of the world visible sideways.
+    const portrait = w < h;
+    this.camera.fov = portrait ? 80 : 62;
+    this.cam.dist = portrait ? 7.5 : 6.5;
     this.camera.updateProjectionMatrix();
   };
 

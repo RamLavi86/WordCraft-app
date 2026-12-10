@@ -188,3 +188,39 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--sky); 
   .big-emoji { font-size: 84px; }
   .panel { padding: 14px 18px; }
 }
+
+/* ---------- portrait (tablet or phone held upright) ---------- */
+@media (orientation: portrait) {
+  .topbar { flex-wrap: wrap; }
+  .quest-pill { order: 10; max-width: none; width: 100%; font-size: 17px; }
+  .xp .bar { width: 100px; }
+  .hotbar { bottom: auto; top: auto; bottom: calc(26px + 190px); max-width: 92vw; }
+  .bubble { max-width: min(420px, 82vw); font-size: 20px; }
+  .panel { width: 96vw; padding: 18px 14px; }
+  .choice { width: 140px; height: 140px; font-size: 76px; }
+  .convo { grid-template-columns: 80px 1fr; }
+  .convo .face { font-size: 64px; }
+  .tile, .slotl { width: 64px; height: 76px; font-size: 42px; }
+  .tile.wide { width: 86px; }
+  .recipe { width: 140px; }
+}
+@media (orientation: portrait) and (max-width: 500px) {
+  .joystick { width: 130px; height: 130px; left: 16px; bottom: 18px; }
+  .joystick .knob { width: 58px; height: 58px; margin: -29px 0 0 -29px; }
+  .actions { grid-template-columns: 66px 66px; gap: 10px; right: 14px; bottom: 18px; }
+  .round { width: 66px; height: 66px; font-size: 30px; }
+  .hotbar { bottom: 170px; }
+  .slot { width: 54px; height: 54px; }
+  .slot img { width: 36px; height: 36px; }
+  .xp .title { display: none; }
+  .icon-btn { width: 54px; height: 54px; font-size: 26px; }
+  .choice { width: 104px; height: 104px; font-size: 58px; }
+  .choices { gap: 10px; }
+  .tile, .slotl { width: 48px; height: 60px; font-size: 32px; }
+  .tile.wide { width: 66px; }
+  .big-emoji { font-size: 80px; }
+  .answer { font-size: 20px; }
+  .ptile { width: 140px; height: 160px; }
+  .ptile .a { font-size: 70px; }
+  .picker h1 { font-size: 34px; }
+}

@@ -231,3 +231,9 @@ export function planQuestions(age: number, n: number, productionDifficulty: numb
   }
   return out;
 }
+
+/** Text progress bar that renders in Minecraft's font: green filled, grey empty. */
+export function bar(done: number, total: number, width = 10): string {
+  const n = total > 0 ? Math.max(0, Math.min(width, Math.round((done / total) * width))) : 0;
+  return `§a${'|'.repeat(n * 2)}§8${'|'.repeat((width - n) * 2)}§r`;
+}

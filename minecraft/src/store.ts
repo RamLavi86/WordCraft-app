@@ -25,6 +25,7 @@ export interface Profile {
   weeklyClaimed: string;
   playSeconds: Record<string, number>;
   heardHe: Record<string, number>; // how often a word's Hebrew meaning was played in the world
+  log: { t: number; e: string }[]; // progress log for the parent page, newest last
 }
 
 const P_KEY = 'wc:profile';
@@ -37,7 +38,7 @@ export function newProfile(): Profile {
     day: '', practiceToday: 0, diamondsToday: 0, restSaid: '',
     tasks: { day: '', ids: [], done: [], skips: 0, yesterday: [] },
     hush: { day: '', spawned: 0, active: null, lastSpawn: 0 },
-    lanternDays: [], weeklyClaimed: '', playSeconds: {}, heardHe: {},
+    lanternDays: [], weeklyClaimed: '', playSeconds: {}, heardHe: {}, log: [],
   };
 }
 
@@ -106,6 +107,13 @@ export function ensureEngineDay(s: Session) {
     s.engine.startSession();
     s.engineDay = d;
   }
+}
+
+/** Add an entry to the parent's progress log (kept to the last 150). */
+export function addLog(s: Session, e: string) {
+  s.profile.log.push({ t: Date.now(), e });
+  while (s.profile.log.length > 150) s.profile.log.shift();
+  s.dirty = true;
 }
 
 export function setAge(s: Session, age: number) {

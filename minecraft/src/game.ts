@@ -2,7 +2,7 @@ import { ItemStack, Player, Vector3, world } from '@minecraft/server';
 import { CHAPTERS, HUSH_ID, TASKS, TASK_BY_ID, WORDS, WORD_BY_ID } from './data';
 import { McWord, chapterProgress, dayKey, daysThisWeek, hashStr, idMatches, levelFromXp, pickDailyTasks, replacementTask, rollLoot, TITLES, weekKey, wordFor } from './logic';
 import { runQuiz } from './quiz';
-import { Session, allSessions, ensureEngineDay, session } from './store';
+import { Session, addLog, allSessions, ensureEngineDay, session } from './store';
 import { actionbar, countItems, give, sparkle, sfx, wait } from './ui';
 import { hebrewHelp, line, praise, say, taskClips, wordEn, wordHe } from './voice';
 
@@ -21,6 +21,7 @@ export function addWordXp(player: Player, s: Session, n: number) {
       /* ignore */
     }
     sfx(player, 'random.levelup');
+    addLog(s, `Reached level ${after} (${title})`);
     give(player, after % 3 === 0 ? 'minecraft:golden_apple' : 'minecraft:emerald', after % 3 === 0 ? 1 : 3);
     void say(player, line(s.profile, 'level_up'));
   }
@@ -32,6 +33,7 @@ export async function newWordMoment(player: Player, s: Session, w: McWord) {
   actionbar(player, `§6New word: §l${w.en}`);
   player.sendMessage(`§6New word card: §l${w.en}§r`);
   addWordXp(player, s, 2);
+  addLog(s, `New word: ${w.en} (${w.he})`);
   await say(player, ['wc.l.new_word.en', wordEn(w), ...(s.profile.hebrew ? [wordHe(w)] : []), wordEn(w)]);
 }
 
@@ -48,6 +50,7 @@ export async function checkChapter(player: Player, s: Session) {
   } catch {
     /* ignore */
   }
+  addLog(s, `Finished book ${ch.n}: ${ch.en}`);
   await say(player, line(p, 'chapter_done'));
   give(player, 'minecraft:diamond', 2);
   give(player, 'minecraft:emerald', 5);
@@ -101,6 +104,7 @@ export async function practice(player: Player, s: Session) {
     await say(player, line(p, 'practice_tired'));
   }
   player.sendMessage(`§a${res.first} of ${res.answered} right on the first try!`);
+  addLog(s, `Practice: ${res.first}/${res.answered} right first try`);
   s.dirty = true;
   await checkChapter(player, s);
 }
@@ -227,6 +231,7 @@ export async function openHush(player: Player, loc: Vector3) {
       other.profile.hush.active = null;
       other.dirty = true;
     }
+    addLog(s, `Cleared a Hush block (${res.first}/${res.answered} first try)`);
     await say(player, line(s.profile, 'hush_cleared'));
     await checkChapter(player, s);
   } finally {
@@ -366,6 +371,7 @@ export function taskTick() {
         /* ignore */
       }
       player.sendMessage(`§aTask done: ${task.en}`);
+      addLog(s, `Task done: ${task.en}`);
       const all = t.done.length >= t.ids.length;
       void say(player, [...line(s.profile, 'task_done'), praise(), ...(all ? line(s.profile, 'tasks_all_done') : [])]).then(() => checkChapter(player, s));
       break;
@@ -420,6 +426,7 @@ export async function greet(player: Player) {
     s.dirty = true;
     give(player, 'minecraft:diamond', 1);
     give(player, 'minecraft:emerald', 4);
+    addLog(s, 'Weekly treasure: played 4 days this week');
     sfx(player, 'random.levelup');
     await say(player, line(p, 'weekly'));
   }

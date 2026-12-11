@@ -3087,6 +3087,10 @@ function planQuestions(age, n, productionDifficulty, rnd) {
   }
   return out;
 }
+function bar(done, total, width = 10) {
+  const n = total > 0 ? Math.max(0, Math.min(width, Math.round(done / total * width))) : 0;
+  return `\xA7a${"|".repeat(n * 2)}\xA78${"|".repeat((width - n) * 2)}\xA7r`;
+}
 
 // src/quiz.ts
 import { ActionFormData as ActionFormData2, ModalFormData as ModalFormData2 } from "@minecraft/server-ui";
@@ -3449,7 +3453,8 @@ function newProfile() {
     lanternDays: [],
     weeklyClaimed: "",
     playSeconds: {},
-    heardHe: {}
+    heardHe: {},
+    log: []
   };
 }
 var sessions = /* @__PURE__ */ new Map();
@@ -3500,6 +3505,11 @@ function ensureEngineDay(s) {
     s.engine.startSession();
     s.engineDay = d;
   }
+}
+function addLog(s, e) {
+  s.profile.log.push({ t: Date.now(), e });
+  while (s.profile.log.length > 150) s.profile.log.shift();
+  s.dirty = true;
 }
 function setAge(s, age) {
   s.profile.age = age;
@@ -3805,6 +3815,7 @@ function addWordXp(player, s, n) {
     } catch {
     }
     sfx(player, "random.levelup");
+    addLog(s, `Reached level ${after} (${title})`);
     give(player, after % 3 === 0 ? "minecraft:golden_apple" : "minecraft:emerald", after % 3 === 0 ? 1 : 3);
     void say(player, line(s.profile, "level_up"));
   }
@@ -3814,6 +3825,7 @@ async function newWordMoment(player, s, w) {
   actionbar(player, `\xA76New word: \xA7l${w.en}`);
   player.sendMessage(`\xA76New word card: \xA7l${w.en}\xA7r`);
   addWordXp(player, s, 2);
+  addLog(s, `New word: ${w.en} (${w.he})`);
   await say(player, ["wc.l.new_word.en", wordEn(w), ...s.profile.hebrew ? [wordHe(w)] : [], wordEn(w)]);
 }
 async function checkChapter(player, s) {
@@ -3826,6 +3838,7 @@ async function checkChapter(player, s) {
     player.onScreenDisplay.setTitle(`\xA76${ch.en}`, { subtitle: "\xA7aComplete!", fadeInDuration: 5, stayDuration: 70, fadeOutDuration: 10 });
   } catch {
   }
+  addLog(s, `Finished book ${ch.n}: ${ch.en}`);
   await say(player, line(p, "chapter_done"));
   give(player, "minecraft:diamond", 2);
   give(player, "minecraft:emerald", 5);
@@ -3874,6 +3887,7 @@ async function practice(player, s) {
     await say(player, line(p, "practice_tired"));
   }
   player.sendMessage(`\xA7a${res.first} of ${res.answered} right on the first try!`);
+  addLog(s, `Practice: ${res.first}/${res.answered} right first try`);
   s.dirty = true;
   await checkChapter(player, s);
 }
@@ -3987,6 +4001,7 @@ async function openHush(player, loc) {
       other.profile.hush.active = null;
       other.dirty = true;
     }
+    addLog(s, `Cleared a Hush block (${res.first}/${res.answered} first try)`);
     await say(player, line(s.profile, "hush_cleared"));
     await checkChapter(player, s);
   } finally {
@@ -4109,6 +4124,7 @@ function taskTick() {
       } catch {
       }
       player.sendMessage(`\xA7aTask done: ${task.en}`);
+      addLog(s, `Task done: ${task.en}`);
       const all = t.done.length >= t.ids.length;
       void say(player, [...line(s.profile, "task_done"), praise(), ...all ? line(s.profile, "tasks_all_done") : []]).then(() => checkChapter(player, s));
       break;
@@ -4158,6 +4174,7 @@ async function greet(player) {
     s.dirty = true;
     give(player, "minecraft:diamond", 1);
     give(player, "minecraft:emerald", 4);
+    addLog(s, "Weekly treasure: played 4 days this week");
     sfx(player, "random.levelup");
     await say(player, line(p, "weekly"));
   }
@@ -4276,8 +4293,11 @@ async function mainMenu(player, s) {
     const lvl = levelFromXp(p.xp);
     const open = p.tasks.ids.filter((id) => !p.tasks.done.includes(id)).length;
     void say(player, line(p, "menu"));
-    const f = new ActionFormData3().title("\xA7lWord Book").body(`\xA7lBook ${ch.n}: ${ch.en}\xA7r  ${prog.done}/${prog.total}
-Level ${lvl.level} \xA77${TITLES[Math.min(TITLES.length - 1, lvl.level - 1)]}\xA7r   XP ${lvl.into}/${lvl.need}`).button("\xA7lPlay!", ICON.ui("practice")).button(`\xA7lTiko's tasks\xA7r  ${open ? `(${open})` : "done!"}`, ICON.ui("tasks")).button("\xA7lMy word cards", ICON.ui("cards")).button("\xA7lStory books", ICON.ui("story")).button("Parents", ICON.ui("parents"));
+    const f = new ActionFormData3().title("\xA7lWord Book").body(`\xA7lBook ${ch.n}: ${ch.en}\xA7r
+${bar(prog.done, prog.total)}  ${prog.done}/${prog.total} words
+
+Level ${lvl.level} \xA77${TITLES[Math.min(TITLES.length - 1, lvl.level - 1)]}\xA7r
+${bar(lvl.into, lvl.need)}  ${lvl.into}/${lvl.need} XP`).button("\xA7lPlay!", ICON.ui("practice")).button(`\xA7lTiko's tasks\xA7r  ${open ? `(${open})` : "done!"}`, ICON.ui("tasks")).button("\xA7lMy word cards", ICON.ui("cards")).button("\xA7lStory books", ICON.ui("story")).button("Parents", ICON.ui("parents"));
     const r = await show(player, f);
     if (!r || r.canceled || r.selection === void 0) return;
     if (r.selection === 0) await practice(player, s);
@@ -4324,7 +4344,8 @@ async function cardsScreen(player, s) {
   const rank = { gold: 0, silver: 1, bronze: 2, none: 3 };
   while (true) {
     const met = WORDS.filter((w2) => cardTier(s.engine.progress(w2.id)) !== "none").sort((a, b) => rank[cardTier(s.engine.progress(a.id))] - rank[cardTier(s.engine.progress(b.id))]);
-    const f = new ActionFormData3().title(`\xA7lWord cards  ${met.length}/${WORDS.length}`).body(met.length ? "Tap a card to hear it. Practise to turn cards silver and gold!" : "No cards yet. Play, or hit a cow, to find your first word!");
+    const f = new ActionFormData3().title(`\xA7lWord cards  ${met.length}/${WORDS.length}`).body(`${bar(met.length, WORDS.length)}
+` + (met.length ? "Tap a card to hear it. Practise to turn cards silver and gold!" : "No cards yet. Play, or hit a cow, to find your first word!"));
     met.forEach((w2) => f.button(`\xA7l${w2.en}\xA7r  ${TIER_TEXT[cardTier(s.engine.progress(w2.id))]}`, ICON.word(w2)));
     f.button("Back", ICON.ui("back"));
     const r = await show(player, f);
@@ -4338,7 +4359,7 @@ async function storyScreen(player, s) {
   for (const ch2 of CHAPTERS) {
     const prog = chapterProgress(s.engine.state, ch2);
     const first = WORD_BY_ID.get(ch2.words[0]);
-    const state = ch2.n < s.profile.chapter ? "\xA7a[done]" : ch2.n === s.profile.chapter ? `\xA7e${prog.done}/${prog.total}` : "\xA78[locked]";
+    const state = ch2.n < s.profile.chapter ? "\xA7a[done]" : ch2.n === s.profile.chapter ? `${bar(prog.done, prog.total, 6)} \xA7e${prog.done}/${prog.total}` : "\xA78[locked]";
     f.button(`\xA7lBook ${ch2.n}: ${ch2.en}\xA7r  ${state}`, ch2.n > s.profile.chapter ? ICON.ui("lock") : ICON.word(first));
   }
   const r = await show(player, f);
@@ -4380,20 +4401,53 @@ function report(s) {
     pats.length ? `\xA7lPatterns:\xA7r ${pats.join("; ")}` : ""
   ].join("\n");
 }
+var WEEKDAY = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+function logText(s) {
+  const p = s.profile;
+  const days = [];
+  for (let i = 13; i >= 0; i--) {
+    const t = Date.now() - i * 864e5;
+    const k = dayKey(t);
+    days.push({ label: `${WEEKDAY[new Date(t).getDay()]} ${k.slice(8)}/${k.slice(5, 7)}`, min: Math.round((p.playSeconds[k] ?? 0) / 60) });
+  }
+  const max = Math.max(30, ...days.map((d) => d.min));
+  const week = days.slice(-7).reduce((a, d) => a + d.min, 0);
+  const books = CHAPTERS.map((ch) => {
+    const pr = chapterProgress(s.engine.state, ch);
+    const done = ch.n < p.chapter;
+    return `Book ${ch.n} ${ch.en}: ${done ? bar(1, 1, 8) + " \xA7adone\xA7r" : ch.n === p.chapter ? `${bar(pr.done, pr.total, 8)} ${pr.done}/${pr.total}` : "\xA78locked\xA7r"}`;
+  });
+  const recent = [...p.log].reverse().slice(0, 25).map((l) => {
+    const k = dayKey(l.t);
+    return `\xA77${k.slice(8)}/${k.slice(5, 7)}\xA7r  ${l.e}`;
+  });
+  return [
+    "\xA7lPlay time (last 14 days)\xA7r",
+    ...days.map((d) => `${d.label}  ${bar(d.min, max, 10)} ${d.min} min`),
+    `This week: ${week} min   |   Days played this week: ${days.slice(-7).filter((d) => d.min > 0).length}`,
+    "",
+    "\xA7lBooks\xA7r",
+    ...books,
+    "",
+    "\xA7lProgress log (newest first)\xA7r",
+    ...recent.length ? recent : ["Nothing yet."]
+  ].join("\n");
+}
 async function parentsScreen(player, s) {
   const a = 6 + Math.floor(Math.random() * 7), b = 6 + Math.floor(Math.random() * 7);
   const q = await show(player, new ModalFormData3().title("Grown-ups only").textField(`What is ${a} x ${b}?`, "answer"));
   if (!q || q.canceled || Number(String(q.formValues?.[0] ?? "").trim()) !== a * b) return false;
   while (true) {
     const p = s.profile;
-    const f = new ActionFormData3().title("Parents").body(report(s)).button(`Age: ${p.age} (change)`).button(`Hebrew help: ${p.hebrew ? "ON" : "OFF"}`).button(`Hush blocks: ${p.hushOn ? "ON" : "OFF"}`).button(`Break reminder: ${p.restMin ? `${p.restMin} min` : "OFF"}`).button("Reset this child's progress").button("Back", ICON.ui("back"));
+    const f = new ActionFormData3().title("Parents").body(report(s)).button("Play time and progress log").button(`Age: ${p.age} (change)`).button(`Hebrew help: ${p.hebrew ? "ON" : "OFF"}`).button(`Hush blocks: ${p.hushOn ? "ON" : "OFF"}`).button(`Break reminder: ${p.restMin ? `${p.restMin} min` : "OFF"}`).button("Reset this child's progress").button("Back", ICON.ui("back"));
     const r = await show(player, f);
-    if (!r || r.canceled || r.selection === void 0 || r.selection === 5) return false;
-    if (r.selection === 0) await chooseAge(player, s);
-    if (r.selection === 1) p.hebrew = !p.hebrew;
-    if (r.selection === 2) p.hushOn = !p.hushOn;
-    if (r.selection === 3) p.restMin = { 0: 30, 30: 45, 45: 60, 60: 0 }[p.restMin] ?? 45;
-    if (r.selection === 4) {
+    if (!r || r.canceled || r.selection === void 0 || r.selection === 6) return false;
+    if (r.selection === 0) await show(player, new ActionFormData3().title("Play time and progress").body(logText(s)).button("Back", ICON.ui("back")));
+    if (r.selection === 1) await chooseAge(player, s);
+    if (r.selection === 2) p.hebrew = !p.hebrew;
+    if (r.selection === 3) p.hushOn = !p.hushOn;
+    if (r.selection === 4) p.restMin = { 0: 30, 30: 45, 45: 60, 60: 0 }[p.restMin] ?? 45;
+    if (r.selection === 5) {
       const c = await show(player, new MessageFormData2().title("Reset progress?").body("All words, cards, books and levels for this child in this world will be deleted. This cannot be undone.").button1("Keep progress").button2("Delete progress"));
       if (c && !c.canceled && c.selection === 1) {
         resetPlayer(player);

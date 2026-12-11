@@ -5,7 +5,7 @@ import { detectPatterns, PatternId } from '../../src/core/learning/errorPatterns
 import { ABILITIES } from '../../src/core/learning/types';
 import { CHAPTERS, ICON, TASK_BY_ID, WORDS, WORD_BY_ID } from './data';
 import { announceTasks, chapterIntro, ensureTasks, practice, skipTask } from './game';
-import { chapterProgress, dayKey, levelFromXp, TITLES } from './logic';
+import { bar, chapterProgress, dayKey, levelFromXp, TITLES } from './logic';
 import { Session, ensureEngineDay, resetPlayer, save, session, setAge } from './store';
 import { show } from './ui';
 import { line, say, taskClips, wordEn, wordHe } from './voice';
@@ -62,7 +62,7 @@ async function mainMenu(player: Player, s: Session) {
     void say(player, line(p, 'menu'));
     const f = new ActionFormData()
       .title('§lWord Book')
-      .body(`§lBook ${ch.n}: ${ch.en}§r  ${prog.done}/${prog.total}\nLevel ${lvl.level} §7${TITLES[Math.min(TITLES.length - 1, lvl.level - 1)]}§r   XP ${lvl.into}/${lvl.need}`)
+      .body(`§lBook ${ch.n}: ${ch.en}§r\n${bar(prog.done, prog.total)}  ${prog.done}/${prog.total} words\n\nLevel ${lvl.level} §7${TITLES[Math.min(TITLES.length - 1, lvl.level - 1)]}§r\n${bar(lvl.into, lvl.need)}  ${lvl.into}/${lvl.need} XP`)
       .button('§lPlay!', ICON.ui('practice'))
       .button(`§lTiko\'s tasks§r  ${open ? `(${open})` : 'done!'}`, ICON.ui('tasks'))
       .button('§lMy word cards', ICON.ui('cards'))
@@ -116,7 +116,7 @@ async function cardsScreen(player: Player, s: Session) {
   const rank = { gold: 0, silver: 1, bronze: 2, none: 3 } as const;
   while (true) {
     const met = WORDS.filter((w) => cardTier(s.engine.progress(w.id)) !== 'none').sort((a, b) => rank[cardTier(s.engine.progress(a.id))] - rank[cardTier(s.engine.progress(b.id))]);
-    const f = new ActionFormData().title(`§lWord cards  ${met.length}/${WORDS.length}`).body(met.length ? 'Tap a card to hear it. Practise to turn cards silver and gold!' : 'No cards yet. Play, or hit a cow, to find your first word!');
+    const f = new ActionFormData().title(`§lWord cards  ${met.length}/${WORDS.length}`).body(`${bar(met.length, WORDS.length)}\n` + (met.length ? 'Tap a card to hear it. Practise to turn cards silver and gold!' : 'No cards yet. Play, or hit a cow, to find your first word!'));
     met.forEach((w) => f.button(`§l${w.en}§r  ${TIER_TEXT[cardTier(s.engine.progress(w.id))]}`, ICON.word(w)));
     f.button('Back', ICON.ui('back'));
     const r = await show<ActionFormResponse>(player, f);
@@ -131,7 +131,7 @@ async function storyScreen(player: Player, s: Session) {
   for (const ch of CHAPTERS) {
     const prog = chapterProgress(s.engine.state, ch);
     const first = WORD_BY_ID.get(ch.words[0])!;
-    const state = ch.n < s.profile.chapter ? '§a[done]' : ch.n === s.profile.chapter ? `§e${prog.done}/${prog.total}` : '§8[locked]';
+    const state = ch.n < s.profile.chapter ? '§a[done]' : ch.n === s.profile.chapter ? `${bar(prog.done, prog.total, 6)} §e${prog.done}/${prog.total}` : '§8[locked]';
     f.button(`§lBook ${ch.n}: ${ch.en}§r  ${state}`, ch.n > s.profile.chapter ? ICON.ui('lock') : ICON.word(first));
   }
   const r = await show<ActionFormResponse>(player, f);
@@ -175,6 +175,41 @@ function report(s: Session): string {
   ].join('\n');
 }
 
+const WEEKDAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+/** Play time for the last 14 days and the progress log, for grown-ups. */
+function logText(s: Session): string {
+  const p = s.profile;
+  const days: { label: string; min: number }[] = [];
+  for (let i = 13; i >= 0; i--) {
+    const t = Date.now() - i * 86400000;
+    const k = dayKey(t);
+    days.push({ label: `${WEEKDAY[new Date(t).getDay()]} ${k.slice(8)}/${k.slice(5, 7)}`, min: Math.round((p.playSeconds[k] ?? 0) / 60) });
+  }
+  const max = Math.max(30, ...days.map((d) => d.min));
+  const week = days.slice(-7).reduce((a, d) => a + d.min, 0);
+  const books = CHAPTERS.map((ch) => {
+    const pr = chapterProgress(s.engine.state, ch);
+    const done = ch.n < p.chapter;
+    return `Book ${ch.n} ${ch.en}: ${done ? bar(1, 1, 8) + ' §adone§r' : ch.n === p.chapter ? `${bar(pr.done, pr.total, 8)} ${pr.done}/${pr.total}` : '§8locked§r'}`;
+  });
+  const recent = [...p.log].reverse().slice(0, 25).map((l) => {
+    const k = dayKey(l.t);
+    return `§7${k.slice(8)}/${k.slice(5, 7)}§r  ${l.e}`;
+  });
+  return [
+    '§lPlay time (last 14 days)§r',
+    ...days.map((d) => `${d.label}  ${bar(d.min, max, 10)} ${d.min} min`),
+    `This week: ${week} min   |   Days played this week: ${days.slice(-7).filter((d) => d.min > 0).length}`,
+    '',
+    '§lBooks§r',
+    ...books,
+    '',
+    '§lProgress log (newest first)§r',
+    ...(recent.length ? recent : ['Nothing yet.']),
+  ].join('\n');
+}
+
 /** Grown-ups only (simple multiplication check). Returns true if the book should close. */
 async function parentsScreen(player: Player, s: Session): Promise<boolean> {
   const a = 6 + Math.floor(Math.random() * 7), b = 6 + Math.floor(Math.random() * 7);
@@ -183,6 +218,7 @@ async function parentsScreen(player: Player, s: Session): Promise<boolean> {
   while (true) {
     const p = s.profile;
     const f = new ActionFormData().title('Parents').body(report(s))
+      .button('Play time and progress log')
       .button(`Age: ${p.age} (change)`)
       .button(`Hebrew help: ${p.hebrew ? 'ON' : 'OFF'}`)
       .button(`Hush blocks: ${p.hushOn ? 'ON' : 'OFF'}`)
@@ -190,12 +226,13 @@ async function parentsScreen(player: Player, s: Session): Promise<boolean> {
       .button('Reset this child\'s progress')
       .button('Back', ICON.ui('back'));
     const r = await show<ActionFormResponse>(player, f);
-    if (!r || r.canceled || r.selection === undefined || r.selection === 5) return false;
-    if (r.selection === 0) await chooseAge(player, s);
-    if (r.selection === 1) p.hebrew = !p.hebrew;
-    if (r.selection === 2) p.hushOn = !p.hushOn;
-    if (r.selection === 3) p.restMin = ({ 0: 30, 30: 45, 45: 60, 60: 0 } as Record<number, number>)[p.restMin] ?? 45;
-    if (r.selection === 4) {
+    if (!r || r.canceled || r.selection === undefined || r.selection === 6) return false;
+    if (r.selection === 0) await show(player, new ActionFormData().title('Play time and progress').body(logText(s)).button('Back', ICON.ui('back')));
+    if (r.selection === 1) await chooseAge(player, s);
+    if (r.selection === 2) p.hebrew = !p.hebrew;
+    if (r.selection === 3) p.hushOn = !p.hushOn;
+    if (r.selection === 4) p.restMin = ({ 0: 30, 30: 45, 45: 60, 60: 0 } as Record<number, number>)[p.restMin] ?? 45;
+    if (r.selection === 5) {
       const c = await show<MessageFormResponse>(player, new MessageFormData().title('Reset progress?').body('All words, cards, books and levels for this child in this world will be deleted. This cannot be undone.').button1('Keep progress').button2('Delete progress'));
       if (c && !c.canceled && c.selection === 1) {
         resetPlayer(player);

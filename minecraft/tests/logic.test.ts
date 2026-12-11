@@ -154,3 +154,13 @@ describe('activities by age', () => {
   });
   it('every round starts with listening', () => expect(planQuestions(11, 5, 3, seeded(1))[0]).toBe('listen'));
 });
+
+import { bar } from '../src/logic';
+describe('progress bars', () => {
+  it('fills in proportion and never overflows', () => {
+    expect(bar(5, 10, 10).replace(/§./g, '')).toHaveLength(20);
+    expect(bar(5, 10, 10)).toContain('§a||||||||||§8||||||||||');
+    expect(bar(20, 10, 4)).toContain('§a||||||||§8§r');
+    expect(bar(0, 0, 4)).toContain('§a§8||||||||');
+  });
+});

@@ -31,7 +31,12 @@ function child(opts: { age: number; menu: string[]; wrongRate: number }) {
       const [a, b] = f.fields[0].match(/\d+/g)!.map(Number);
       return { formValues: [String(a * b)] };
     }
-    if (t === 'Parents') return { selection: f.buttons.length - 1 };
+    if (t === 'Parents') {
+      const seen = (globalThis as any).__logSeen;
+      (globalThis as any).__logSeen = true;
+      return { selection: seen ? f.buttons.length - 1 : 0 };
+    }
+    if (t === 'Play time and progress') return { selection: 0 };
     const wrong = Math.random() < opts.wrongRate;
     if (t.includes('Listen!') || t.includes('Read!')) {
       const word = t.includes('Read!') ? f.body.trim().replace(/§./g, '').trim() : lastWord();
@@ -160,6 +165,11 @@ async function main() {
   check(!!parents && parents.body.includes('Words') && parents.body.includes('listening'), 'parent page shows progress by skill');
   if (parents) console.log('\n--- parent page ---\n' + parents.body.replace(/§./g, '') + '\n');
 
+  const logf = ui.shown.find((f) => f.title === 'Play time and progress');
+  check(!!logf && logf.body.includes('Play time (last 14 days)') && logf.body.includes('Progress log') && logf.body.includes('New word:'), 'parent page has a play-time log and a progress log');
+  if (logf) console.log('--- play time and progress ---\n' + logf.body.replace(/§./g, '').split('\n').slice(0, 30).join('\n') + '\n');
+  const menu = ui.shown.find((f) => f.title === '§lWord Book');
+  check(!!menu && menu.body.includes('||'), 'kids see progress bars in the Word Book');
   check(CHAPTERS.length === 8, '8 story books');
   Date.now = realNow;
   console.log(failures ? `\n${failures} FAILED` : '\nALL PASSED');

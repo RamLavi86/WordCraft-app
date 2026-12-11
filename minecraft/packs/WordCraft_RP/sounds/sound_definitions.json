@@ -1,0 +1,3655 @@
+{
+ "format_version": "1.20.20",
+ "sound_definitions": {
+  "wc.en.cow": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_cow",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.cow": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_cow",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.pig": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_pig",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.pig": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_pig",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.sheep": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_sheep",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.sheep": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_sheep",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.chicken": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_chicken",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.chicken": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_chicken",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.horse": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_horse",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.horse": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_horse",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.cat": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_cat",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.cat": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_cat",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.wolf": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_wolf",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.wolf": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_wolf",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.fish": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_fish",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.fish": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_fish",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.apple": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_apple",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.apple": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_apple",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.bread": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_bread",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.bread": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_bread",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.egg": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_egg",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.egg": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_egg",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.carrot": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_carrot",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.carrot": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_carrot",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.potato": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_potato",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.potato": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_potato",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.cake": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_cake",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.cake": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_cake",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.milk": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_milk",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.milk": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_milk",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.cookie": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_cookie",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.cookie": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_cookie",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.melon": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_melon",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.melon": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_melon",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.tree": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_tree",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.tree": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_tree",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.wood": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_wood",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.wood": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_wood",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.stone": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_stone",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.stone": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_stone",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.sand": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_sand",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.sand": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_sand",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.dirt": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_dirt",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.dirt": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_dirt",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.grass": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_grass",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.grass": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_grass",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.flower": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_flower",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.flower": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_flower",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.water": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_water",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.water": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_water",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.snow": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_snow",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.snow": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_snow",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.leaves": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_leaves",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.leaves": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_leaves",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.red": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_red",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.red": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_red",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.blue": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_blue",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.blue": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_blue",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.green": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_green",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.green": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_green",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.yellow": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_yellow",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.yellow": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_yellow",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.white": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_white",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.white": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_white",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.black": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_black",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.black": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_black",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.orange": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_orange",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.orange": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_orange",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.purple": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_purple",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.purple": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_purple",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.one": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_one",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.one": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_one",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.two": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_two",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.two": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_two",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.three": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_three",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.three": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_three",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.four": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_four",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.four": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_four",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.five": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_five",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.five": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_five",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.six": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_six",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.six": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_six",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.seven": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_seven",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.seven": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_seven",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.eight": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_eight",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.eight": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_eight",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.nine": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_nine",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.nine": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_nine",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.ten": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_ten",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.ten": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_ten",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.sword": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_sword",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.sword": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_sword",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.axe": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_axe",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.axe": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_axe",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.pickaxe": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_pickaxe",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.pickaxe": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_pickaxe",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.bow": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_bow",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.bow": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_bow",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.shield": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_shield",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.shield": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_shield",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.bed": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_bed",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.bed": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_bed",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.door": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_door",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.door": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_door",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.boat": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_boat",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.boat": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_boat",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.book": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_book",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.book": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_book",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.bucket": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_bucket",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.bucket": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_bucket",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.bee": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_bee",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.bee": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_bee",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.frog": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_frog",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.frog": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_frog",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.fox": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_fox",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.fox": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_fox",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.rabbit": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_rabbit",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.rabbit": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_rabbit",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.turtle": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_turtle",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.turtle": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_turtle",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.panda": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_panda",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.panda": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_panda",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.parrot": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_parrot",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.parrot": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_parrot",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.bat": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_bat",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.bat": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_bat",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.spider": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_spider",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.spider": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_spider",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.zombie": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_zombie",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.zombie": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_zombie",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.house": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_house",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.house": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_house",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.window": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_window",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.window": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_window",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.sun": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_sun",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.sun": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_sun",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.moon": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_moon",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.moon": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_moon",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.star": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_star",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.star": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_star",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.fire": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_fire",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.fire": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_fire",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.cloud": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_cloud",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.cloud": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_cloud",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.en.rain": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/en_rain",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.he.rain": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/he_rain",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.welcome_first.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_welcome_first_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.welcome_first.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_welcome_first_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.welcome_back.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_welcome_back_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.welcome_back.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_welcome_back_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.got_book.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_got_book_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.got_book.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_got_book_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.menu.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_menu_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.menu.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_menu_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.who_plays.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_who_plays_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.who_plays.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_who_plays_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.listen_intro.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_listen_intro_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.listen_intro.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_listen_intro_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.read_intro.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_read_intro_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.read_intro.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_read_intro_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.spell_intro.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_spell_intro_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.spell_intro.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_spell_intro_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.type_intro.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_type_intro_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.type_intro.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_type_intro_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.try_again.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_try_again_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.try_again.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_try_again_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.this_is.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_this_is_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.this_is.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_this_is_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.praise_he.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_praise_he_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.praise_he.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_praise_he_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.praise0.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_praise0_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.praise1.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_praise1_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.praise2.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_praise2_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.praise3.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_praise3_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.praise4.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_praise4_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.praise5.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_praise5_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.new_word.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_new_word_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.new_word.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_new_word_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.hush_appeared.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_hush_appeared_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.hush_appeared.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_hush_appeared_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.hush_intro.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_hush_intro_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.hush_intro.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_hush_intro_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.hush_cleared.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_hush_cleared_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.hush_cleared.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_hush_cleared_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.tasks_intro.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_tasks_intro_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.tasks_intro.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_tasks_intro_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.task_done.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_task_done_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.task_done.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_task_done_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.tasks_all_done.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_tasks_all_done_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.tasks_all_done.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_tasks_all_done_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.task_new.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_task_new_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.task_new.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_task_new_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.level_up.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_level_up_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.level_up.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_level_up_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.chapter_story.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_chapter_story_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.chapter_story.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_chapter_story_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.chapter_done.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_chapter_done_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.chapter_done.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_chapter_done_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.chapter_progress.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_chapter_progress_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.chapter_progress.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_chapter_progress_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.weekly.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_weekly_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.weekly.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_weekly_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.cards_intro.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_cards_intro_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.cards_intro.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_cards_intro_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.practice_done.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_practice_done_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.practice_done.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_practice_done_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.practice_tired.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_practice_tired_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.practice_tired.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_practice_tired_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.goodnight.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_goodnight_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.goodnight.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_goodnight_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.listen_again.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_listen_again_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.which_picture.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_which_picture_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.what_is_this.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_what_is_this_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.chapter1.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_chapter1_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.chapter1.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_chapter1_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.chapter2.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_chapter2_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.chapter2.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_chapter2_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.chapter3.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_chapter3_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.chapter3.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_chapter3_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.chapter4.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_chapter4_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.chapter4.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_chapter4_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.chapter5.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_chapter5_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.chapter5.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_chapter5_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.chapter6.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_chapter6_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.chapter6.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_chapter6_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.chapter7.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_chapter7_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.chapter7.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_chapter7_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.chapter8.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_chapter8_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.l.chapter8.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/l_chapter8_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_cow.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_cow_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_cow.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_cow_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_pig.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_pig_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_pig.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_pig_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_sheep.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_sheep_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_sheep.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_sheep_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_chicken.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_chicken_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_chicken.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_chicken_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_horse.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_horse_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_horse.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_horse_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_cat.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_cat_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_cat.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_cat_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_wolf.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_wolf_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_wolf.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_wolf_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_fish.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_fish_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_fish.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_fish_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.bring_apple1.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_bring_apple1_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.bring_apple1.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_bring_apple1_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.bring_apple2.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_bring_apple2_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.bring_apple2.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_bring_apple2_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.bring_egg2.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_bring_egg2_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.bring_egg2.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_bring_egg2_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.bring_bread1.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_bring_bread1_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.bring_bread1.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_bring_bread1_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.bring_carrot2.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_bring_carrot2_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.bring_carrot2.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_bring_carrot2_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.bring_potato3.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_bring_potato3_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.bring_potato3.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_bring_potato3_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.bring_cake1.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_bring_cake1_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.bring_cake1.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_bring_cake1_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.bring_milk1.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_bring_milk1_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.bring_milk1.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_bring_milk1_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.bring_cookie2.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_bring_cookie2_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.bring_cookie2.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_bring_cookie2_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.bring_melon3.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_bring_melon3_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.bring_melon3.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_bring_melon3_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.col_wood5.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_col_wood5_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.col_wood5.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_col_wood5_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.col_stone4.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_col_stone4_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.col_stone4.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_col_stone4_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.col_sand5.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_col_sand5_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.col_sand5.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_col_sand5_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.col_dirt3.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_col_dirt3_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.col_dirt3.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_col_dirt3_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.col_flower2.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_col_flower2_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.col_flower2.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_col_flower2_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.col_leaves4.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_col_leaves4_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.col_leaves4.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_col_leaves4_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.col_snow3.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_col_snow3_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.col_snow3.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_col_snow3_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.col_water1.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_col_water1_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.col_water1.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_col_water1_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.color_redflower.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_color_redflower_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.color_redflower.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_color_redflower_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.color_yellowflower.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_color_yellowflower_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.color_yellowflower.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_color_yellowflower_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.color_bluefl.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_color_bluefl_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.color_bluefl.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_color_bluefl_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.color_whitewool.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_color_whitewool_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.color_whitewool.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_color_whitewool_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.color_blackink.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_color_blackink_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.color_blackink.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_color_blackink_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.color_greenleaf.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_color_greenleaf_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.color_greenleaf.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_color_greenleaf_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.color_orangetulip.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_color_orangetulip_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.color_orangetulip.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_color_orangetulip_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.num_cows2.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_num_cows2_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.num_cows2.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_num_cows2_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.num_sheep3.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_num_sheep3_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.num_sheep3.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_num_sheep3_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.num_pigs2.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_num_pigs2_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.num_pigs2.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_num_pigs2_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.num_chicken4.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_num_chicken4_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.num_chicken4.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_num_chicken4_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.num_eggs4.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_num_eggs4_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.num_eggs4.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_num_eggs4_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.num_wood6.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_num_wood6_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.num_wood6.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_num_wood6_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.num_stone7.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_num_stone7_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.num_stone7.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_num_stone7_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.num_sand8.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_num_sand8_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.num_sand8.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_num_sand8_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.num_dirt9.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_num_dirt9_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.num_dirt9.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_num_dirt9_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.num_wood10.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_num_wood10_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.num_wood10.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_num_wood10_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.num_apple5.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_num_apple5_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.num_apple5.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_num_apple5_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.make_sword.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_make_sword_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.make_sword.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_make_sword_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.make_axe.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_make_axe_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.make_axe.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_make_axe_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.make_pickaxe.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_make_pickaxe_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.make_pickaxe.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_make_pickaxe_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.make_bow.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_make_bow_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.make_bow.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_make_bow_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.make_shield.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_make_shield_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.make_shield.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_make_shield_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.make_bed.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_make_bed_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.make_bed.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_make_bed_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.make_door.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_make_door_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.make_door.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_make_door_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.make_boat.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_make_boat_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.make_boat.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_make_boat_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.make_book.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_make_book_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.make_book.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_make_book_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.make_bucket.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_make_bucket_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.make_bucket.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_make_bucket_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_bee.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_bee_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_bee.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_bee_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_frog.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_frog_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_frog.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_frog_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_fox.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_fox_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_fox.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_fox_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_rabbit.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_rabbit_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_rabbit.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_rabbit_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_turtle.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_turtle_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_turtle.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_turtle_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_panda.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_panda_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_panda.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_panda_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_parrot.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_parrot_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_parrot.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_parrot_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_bat.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_bat_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_bat.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_bat_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_spider.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_spider_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_spider.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_spider_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_zombie.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_zombie_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.find_zombie.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_find_zombie_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.home_glass.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_home_glass_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.home_glass.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_home_glass_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.home_campfire.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_home_campfire_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.home_campfire.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_home_campfire_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.home_torch.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_home_torch_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.home_torch.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_home_torch_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.home_doorbed.en": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_home_doorbed_en",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "wc.t.home_doorbed.he": {
+   "category": "ui",
+   "sounds": [
+    {
+     "name": "sounds/wordcraft/t_home_doorbed_he",
+     "volume": 1.0,
+     "load_on_low_memory": true
+    }
+   ]
+  }
+ }
+}

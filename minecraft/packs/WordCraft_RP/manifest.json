@@ -1,0 +1,39 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "WordCraft English (resources)",
+  "description": "Pictures and voices for WordCraft English.",
+  "uuid": "70ea3440-0f6f-58bc-bf6e-5c0693934b74",
+  "version": [
+   1,
+   0,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   21,
+   90
+  ]
+ },
+ "modules": [
+  {
+   "type": "resources",
+   "uuid": "e4eeb7ae-3cb0-5460-aaa2-1968730648ba",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  }
+ ],
+ "dependencies": [
+  {
+   "uuid": "f00e3ac8-8b76-5d4a-8a7c-9b4474902ccd",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  }
+ ]
+}

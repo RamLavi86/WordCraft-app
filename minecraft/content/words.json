@@ -1,0 +1,1186 @@
+[
+ {
+  "id": "w_cow",
+  "en": "cow",
+  "he": "פרה",
+  "heIpa": "paʁˈa",
+  "emoji": "🐄",
+  "level": 1,
+  "topic": "ch1",
+  "phonics": [
+   "cvc"
+  ],
+  "mc": [
+   "e:cow",
+   "e:mooshroom",
+   "i:cow_spawn_egg"
+  ]
+ },
+ {
+  "id": "w_pig",
+  "en": "pig",
+  "he": "חזיר",
+  "heIpa": "χazˈiʁ",
+  "emoji": "🐷",
+  "level": 1,
+  "topic": "ch1",
+  "phonics": [
+   "cvc",
+   "short_i"
+  ],
+  "mc": [
+   "e:pig"
+  ]
+ },
+ {
+  "id": "w_sheep",
+  "en": "sheep",
+  "he": "כבשה",
+  "heIpa": "kivsˈa",
+  "emoji": "🐑",
+  "level": 1,
+  "topic": "ch1",
+  "phonics": [
+   "digraph_sh",
+   "long_ee"
+  ],
+  "mc": [
+   "e:sheep"
+  ]
+ },
+ {
+  "id": "w_chicken",
+  "en": "chicken",
+  "he": "תרנגולת",
+  "heIpa": "taʁnegˈolet",
+  "emoji": "🐔",
+  "level": 1,
+  "topic": "ch1",
+  "phonics": [
+   "digraph_ch"
+  ],
+  "mc": [
+   "e:chicken",
+   "i:chicken",
+   "i:cooked_chicken"
+  ]
+ },
+ {
+  "id": "w_horse",
+  "en": "horse",
+  "he": "סוס",
+  "heIpa": "sˈus",
+  "emoji": "🐴",
+  "level": 1,
+  "topic": "ch1",
+  "phonics": [
+   "r_controlled"
+  ],
+  "mc": [
+   "e:horse",
+   "e:donkey"
+  ]
+ },
+ {
+  "id": "w_cat",
+  "en": "cat",
+  "he": "חתול",
+  "heIpa": "χatˈul",
+  "emoji": "🐱",
+  "level": 1,
+  "topic": "ch1",
+  "phonics": [
+   "cvc",
+   "short_a"
+  ],
+  "mc": [
+   "e:cat",
+   "e:ocelot"
+  ],
+  "confusables": [
+   "w_bat"
+  ]
+ },
+ {
+  "id": "w_wolf",
+  "en": "wolf",
+  "he": "זאב",
+  "heIpa": "zeʔˈev",
+  "emoji": "🐺",
+  "level": 1,
+  "topic": "ch1",
+  "phonics": [
+   "sight"
+  ],
+  "mc": [
+   "e:wolf"
+  ]
+ },
+ {
+  "id": "w_fish",
+  "en": "fish",
+  "he": "דג",
+  "heIpa": "dˈag",
+  "emoji": "🐟",
+  "level": 1,
+  "topic": "ch1",
+  "phonics": [
+   "digraph_sh",
+   "short_i"
+  ],
+  "mc": [
+   "e:cod",
+   "e:salmon",
+   "e:tropicalfish",
+   "i:cod",
+   "i:salmon",
+   "i:cooked_cod",
+   "i:cooked_salmon"
+  ]
+ },
+ {
+  "id": "w_apple",
+  "en": "apple",
+  "he": "תפוח",
+  "heIpa": "tapˈuaχ",
+  "emoji": "🍎",
+  "level": 2,
+  "topic": "ch2",
+  "phonics": [
+   "short_a"
+  ],
+  "mc": [
+   "i:apple",
+   "i:golden_apple"
+  ]
+ },
+ {
+  "id": "w_bread",
+  "en": "bread",
+  "he": "לחם",
+  "heIpa": "lˈeχem",
+  "emoji": "🍞",
+  "level": 2,
+  "topic": "ch2",
+  "phonics": [
+   "blend_br"
+  ],
+  "mc": [
+   "i:bread"
+  ]
+ },
+ {
+  "id": "w_egg",
+  "en": "egg",
+  "he": "ביצה",
+  "heIpa": "betsˈa",
+  "emoji": "🥚",
+  "level": 2,
+  "topic": "ch2",
+  "phonics": [
+   "short_e"
+  ],
+  "mc": [
+   "i:egg"
+  ]
+ },
+ {
+  "id": "w_carrot",
+  "en": "carrot",
+  "he": "גזר",
+  "heIpa": "gˈezeʁ",
+  "emoji": "🥕",
+  "level": 2,
+  "topic": "ch2",
+  "phonics": [
+   "short_a"
+  ],
+  "mc": [
+   "i:carrot",
+   "i:golden_carrot",
+   "b:carrots"
+  ]
+ },
+ {
+  "id": "w_potato",
+  "en": "potato",
+  "he": "תפוח אדמה",
+  "heIpa": "tapˈuaχ ʔadamˈa",
+  "emoji": "🥔",
+  "level": 2,
+  "topic": "ch2",
+  "phonics": [
+   "sight"
+  ],
+  "mc": [
+   "i:potato",
+   "i:baked_potato",
+   "b:potatoes"
+  ]
+ },
+ {
+  "id": "w_cake",
+  "en": "cake",
+  "he": "עוגה",
+  "heIpa": "ʔugˈa",
+  "emoji": "🎂",
+  "level": 2,
+  "topic": "ch2",
+  "phonics": [
+   "a_e"
+  ],
+  "mc": [
+   "i:cake",
+   "b:cake"
+  ]
+ },
+ {
+  "id": "w_milk",
+  "en": "milk",
+  "he": "חלב",
+  "heIpa": "χalˈav",
+  "emoji": "🥛",
+  "level": 2,
+  "topic": "ch2",
+  "phonics": [
+   "short_i"
+  ],
+  "mc": [
+   "i:milk_bucket"
+  ]
+ },
+ {
+  "id": "w_cookie",
+  "en": "cookie",
+  "he": "עוגייה",
+  "heIpa": "ʔugijˈa",
+  "emoji": "🍪",
+  "level": 2,
+  "topic": "ch2",
+  "phonics": [
+   "short_oo"
+  ],
+  "mc": [
+   "i:cookie"
+  ]
+ },
+ {
+  "id": "w_melon",
+  "en": "melon",
+  "he": "אבטיח",
+  "heIpa": "ʔavatˈiaχ",
+  "emoji": "🍉",
+  "level": 2,
+  "topic": "ch2",
+  "phonics": [
+   "short_e"
+  ],
+  "mc": [
+   "i:melon_slice",
+   "b:melon_block"
+  ]
+ },
+ {
+  "id": "w_tree",
+  "en": "tree",
+  "he": "עץ",
+  "heIpa": "ʔˈets",
+  "emoji": "🌳",
+  "level": 3,
+  "topic": "ch3",
+  "phonics": [
+   "blend_tr",
+   "long_ee"
+  ],
+  "mc": [],
+  "confusables": [
+   "w_three"
+  ]
+ },
+ {
+  "id": "w_wood",
+  "en": "wood",
+  "he": "עץ",
+  "heIpa": "ʔˈets",
+  "emoji": "tile:log",
+  "level": 3,
+  "topic": "ch3",
+  "phonics": [
+   "short_oo"
+  ],
+  "mc": [
+   "b:*_log",
+   "b:*_wood",
+   "b:stripped_*",
+   "i:*_log",
+   "i:*_planks",
+   "b:*_planks"
+  ]
+ },
+ {
+  "id": "w_stone",
+  "en": "stone",
+  "he": "אבן",
+  "heIpa": "ʔˈeven",
+  "emoji": "tile:stone",
+  "level": 3,
+  "topic": "ch3",
+  "phonics": [
+   "blend_st",
+   "o_e"
+  ],
+  "mc": [
+   "b:stone",
+   "b:cobblestone",
+   "i:cobblestone",
+   "i:stone"
+  ]
+ },
+ {
+  "id": "w_sand",
+  "en": "sand",
+  "he": "חול",
+  "heIpa": "χˈol",
+  "emoji": "tile:sand",
+  "level": 3,
+  "topic": "ch3",
+  "phonics": [
+   "cvc",
+   "short_a",
+   "blend_nd"
+  ],
+  "mc": [
+   "b:sand",
+   "b:red_sand",
+   "i:sand"
+  ]
+ },
+ {
+  "id": "w_dirt",
+  "en": "dirt",
+  "he": "אדמה",
+  "heIpa": "ʔadamˈa",
+  "emoji": "tile:dirt",
+  "level": 3,
+  "topic": "ch3",
+  "phonics": [
+   "r_controlled"
+  ],
+  "mc": [
+   "b:dirt",
+   "b:coarse_dirt",
+   "i:dirt"
+  ]
+ },
+ {
+  "id": "w_grass",
+  "en": "grass",
+  "he": "דשא",
+  "heIpa": "dˈeʃe",
+  "emoji": "tile:grass",
+  "level": 3,
+  "topic": "ch3",
+  "phonics": [
+   "blend_gr"
+  ],
+  "mc": [
+   "b:grass_block",
+   "b:short_grass",
+   "b:tall_grass",
+   "b:grass"
+  ]
+ },
+ {
+  "id": "w_flower",
+  "en": "flower",
+  "he": "פרח",
+  "heIpa": "pˈeʁaχ",
+  "emoji": "🌺",
+  "level": 3,
+  "topic": "ch3",
+  "phonics": [
+   "blend_fl"
+  ],
+  "mc": [
+   "b:poppy",
+   "b:dandelion",
+   "b:*_tulip",
+   "b:cornflower",
+   "b:allium",
+   "b:azure_bluet",
+   "b:oxeye_daisy",
+   "b:blue_orchid",
+   "b:lily_of_the_valley",
+   "b:red_flower",
+   "b:yellow_flower",
+   "i:poppy",
+   "i:dandelion",
+   "i:cornflower",
+   "i:*_tulip"
+  ]
+ },
+ {
+  "id": "w_water",
+  "en": "water",
+  "he": "מים",
+  "heIpa": "mˈajim",
+  "emoji": "tile:water",
+  "level": 3,
+  "topic": "ch3",
+  "phonics": [
+   "sight"
+  ],
+  "mc": [
+   "i:water_bucket"
+  ]
+ },
+ {
+  "id": "w_snow",
+  "en": "snow",
+  "he": "שלג",
+  "heIpa": "ʃˈeleg",
+  "emoji": "❄️",
+  "level": 3,
+  "topic": "ch3",
+  "phonics": [
+   "blend_sn"
+  ],
+  "mc": [
+   "b:snow",
+   "b:snow_layer",
+   "i:snowball"
+  ]
+ },
+ {
+  "id": "w_leaves",
+  "en": "leaves",
+  "he": "עלים",
+  "heIpa": "ʔalˈim",
+  "emoji": "tile:leaves",
+  "level": 3,
+  "topic": "ch3",
+  "phonics": [
+   "long_ee"
+  ],
+  "mc": [
+   "b:*_leaves"
+  ]
+ },
+ {
+  "id": "w_red",
+  "en": "red",
+  "he": "אדום",
+  "heIpa": "ʔadˈom",
+  "emoji": "🟥",
+  "level": 4,
+  "topic": "ch4",
+  "phonics": [
+   "cvc",
+   "short_e"
+  ],
+  "mc": [
+   "b:red_wool",
+   "i:red_wool",
+   "i:red_dye"
+  ]
+ },
+ {
+  "id": "w_blue",
+  "en": "blue",
+  "he": "כחול",
+  "heIpa": "kaχˈol",
+  "emoji": "🟦",
+  "level": 4,
+  "topic": "ch4",
+  "phonics": [
+   "blend_bl"
+  ],
+  "mc": [
+   "b:blue_wool",
+   "i:blue_wool",
+   "i:blue_dye",
+   "i:lapis_lazuli"
+  ]
+ },
+ {
+  "id": "w_green",
+  "en": "green",
+  "he": "ירוק",
+  "heIpa": "jaʁˈok",
+  "emoji": "🟩",
+  "level": 4,
+  "topic": "ch4",
+  "phonics": [
+   "blend_gr",
+   "long_ee"
+  ],
+  "mc": [
+   "b:green_wool",
+   "i:green_wool",
+   "i:green_dye"
+  ]
+ },
+ {
+  "id": "w_yellow",
+  "en": "yellow",
+  "he": "צהוב",
+  "heIpa": "tsahˈov",
+  "emoji": "🟨",
+  "level": 4,
+  "topic": "ch4",
+  "phonics": [
+   "sight"
+  ],
+  "mc": [
+   "b:yellow_wool",
+   "i:yellow_wool",
+   "i:yellow_dye"
+  ]
+ },
+ {
+  "id": "w_white",
+  "en": "white",
+  "he": "לבן",
+  "heIpa": "lavˈan",
+  "emoji": "⬜",
+  "level": 4,
+  "topic": "ch4",
+  "phonics": [
+   "i_e"
+  ],
+  "mc": [
+   "b:white_wool",
+   "i:white_wool",
+   "i:white_dye",
+   "i:bone_meal"
+  ]
+ },
+ {
+  "id": "w_black",
+  "en": "black",
+  "he": "שחור",
+  "heIpa": "ʃaχˈoʁ",
+  "emoji": "⬛",
+  "level": 4,
+  "topic": "ch4",
+  "phonics": [
+   "blend_bl",
+   "digraph_ck"
+  ],
+  "mc": [
+   "b:black_wool",
+   "i:black_wool",
+   "i:black_dye",
+   "i:ink_sac"
+  ]
+ },
+ {
+  "id": "w_orange",
+  "en": "orange",
+  "he": "כתום",
+  "heIpa": "katˈom",
+  "emoji": "🟧",
+  "level": 4,
+  "topic": "ch4",
+  "phonics": [
+   "sight"
+  ],
+  "mc": [
+   "b:orange_wool",
+   "i:orange_wool",
+   "i:orange_dye"
+  ]
+ },
+ {
+  "id": "w_purple",
+  "en": "purple",
+  "he": "סגול",
+  "heIpa": "sagˈol",
+  "emoji": "🟪",
+  "level": 4,
+  "topic": "ch4",
+  "phonics": [
+   "sight"
+  ],
+  "mc": [
+   "b:purple_wool",
+   "i:purple_wool",
+   "i:purple_dye"
+  ]
+ },
+ {
+  "id": "w_one",
+  "en": "one",
+  "he": "אחת",
+  "heIpa": "ʔaχˈat",
+  "emoji": "1️⃣",
+  "level": 5,
+  "topic": "ch5",
+  "phonics": [
+   "sight"
+  ],
+  "mc": []
+ },
+ {
+  "id": "w_two",
+  "en": "two",
+  "he": "שתיים",
+  "heIpa": "ʃtˈajim",
+  "emoji": "2️⃣",
+  "level": 5,
+  "topic": "ch5",
+  "phonics": [
+   "sight"
+  ],
+  "mc": []
+ },
+ {
+  "id": "w_three",
+  "en": "three",
+  "he": "שלוש",
+  "heIpa": "ʃalˈoʃ",
+  "emoji": "3️⃣",
+  "level": 5,
+  "topic": "ch5",
+  "phonics": [
+   "digraph_th",
+   "long_ee"
+  ],
+  "mc": [],
+  "confusables": [
+   "w_tree"
+  ]
+ },
+ {
+  "id": "w_four",
+  "en": "four",
+  "he": "ארבע",
+  "heIpa": "ʔaʁbˈa",
+  "emoji": "4️⃣",
+  "level": 5,
+  "topic": "ch5",
+  "phonics": [
+   "sight"
+  ],
+  "mc": []
+ },
+ {
+  "id": "w_five",
+  "en": "five",
+  "he": "חמש",
+  "heIpa": "χamˈeʃ",
+  "emoji": "5️⃣",
+  "level": 5,
+  "topic": "ch5",
+  "phonics": [
+   "i_e"
+  ],
+  "mc": []
+ },
+ {
+  "id": "w_six",
+  "en": "six",
+  "he": "שש",
+  "heIpa": "ʃˈeʃ",
+  "emoji": "6️⃣",
+  "level": 5,
+  "topic": "ch5",
+  "phonics": [
+   "cvc",
+   "short_i"
+  ],
+  "mc": []
+ },
+ {
+  "id": "w_seven",
+  "en": "seven",
+  "he": "שבע",
+  "heIpa": "ʃˈeva",
+  "emoji": "7️⃣",
+  "level": 5,
+  "topic": "ch5",
+  "phonics": [
+   "short_e"
+  ],
+  "mc": []
+ },
+ {
+  "id": "w_eight",
+  "en": "eight",
+  "he": "שמונה",
+  "heIpa": "ʃmˈone",
+  "emoji": "8️⃣",
+  "level": 5,
+  "topic": "ch5",
+  "phonics": [
+   "sight"
+  ],
+  "mc": []
+ },
+ {
+  "id": "w_nine",
+  "en": "nine",
+  "he": "תשע",
+  "heIpa": "tˈeʃa",
+  "emoji": "9️⃣",
+  "level": 5,
+  "topic": "ch5",
+  "phonics": [
+   "i_e"
+  ],
+  "mc": []
+ },
+ {
+  "id": "w_ten",
+  "en": "ten",
+  "he": "עשר",
+  "heIpa": "ʔˈeseʁ",
+  "emoji": "🔟",
+  "level": 5,
+  "topic": "ch5",
+  "phonics": [
+   "cvc",
+   "short_e"
+  ],
+  "mc": []
+ },
+ {
+  "id": "w_sword",
+  "en": "sword",
+  "he": "חרב",
+  "heIpa": "χˈeʁev",
+  "emoji": "🗡️",
+  "level": 6,
+  "topic": "ch6",
+  "phonics": [
+   "sight"
+  ],
+  "mc": [
+   "i:*_sword"
+  ]
+ },
+ {
+  "id": "w_axe",
+  "en": "axe",
+  "he": "גרזן",
+  "heIpa": "gaʁzˈen",
+  "emoji": "🪓",
+  "level": 6,
+  "topic": "ch6",
+  "phonics": [
+   "short_a"
+  ],
+  "mc": [
+   "i:*_axe"
+  ]
+ },
+ {
+  "id": "w_pickaxe",
+  "en": "pickaxe",
+  "he": "מכוש",
+  "heIpa": "maχˈoʃ",
+  "emoji": "⛏️",
+  "level": 6,
+  "topic": "ch6",
+  "phonics": [
+   "sight"
+  ],
+  "mc": [
+   "i:*_pickaxe"
+  ]
+ },
+ {
+  "id": "w_bow",
+  "en": "bow",
+  "he": "קשת",
+  "heIpa": "kˈeʃet",
+  "emoji": "🏹",
+  "level": 6,
+  "topic": "ch6",
+  "phonics": [
+   "sight"
+  ],
+  "mc": [
+   "i:bow",
+   "i:crossbow"
+  ]
+ },
+ {
+  "id": "w_shield",
+  "en": "shield",
+  "he": "מגן",
+  "heIpa": "magˈen",
+  "emoji": "🛡️",
+  "level": 6,
+  "topic": "ch6",
+  "phonics": [
+   "digraph_sh"
+  ],
+  "mc": [
+   "i:shield"
+  ]
+ },
+ {
+  "id": "w_bed",
+  "en": "bed",
+  "he": "מיטה",
+  "heIpa": "mitˈa",
+  "emoji": "🛏️",
+  "level": 6,
+  "topic": "ch6",
+  "phonics": [
+   "cvc",
+   "short_e"
+  ],
+  "mc": [
+   "i:*_bed",
+   "b:*_bed",
+   "i:bed",
+   "b:bed"
+  ]
+ },
+ {
+  "id": "w_door",
+  "en": "door",
+  "he": "דלת",
+  "heIpa": "dˈelet",
+  "emoji": "🚪",
+  "level": 6,
+  "topic": "ch6",
+  "phonics": [
+   "sight"
+  ],
+  "mc": [
+   "i:*_door",
+   "b:*_door",
+   "i:wooden_door"
+  ]
+ },
+ {
+  "id": "w_boat",
+  "en": "boat",
+  "he": "סירה",
+  "heIpa": "siʁˈa",
+  "emoji": "🛶",
+  "level": 6,
+  "topic": "ch6",
+  "phonics": [
+   "long_oa"
+  ],
+  "mc": [
+   "i:*_boat",
+   "e:boat"
+  ]
+ },
+ {
+  "id": "w_book",
+  "en": "book",
+  "he": "ספר",
+  "heIpa": "sˈefeʁ",
+  "emoji": "📕",
+  "level": 6,
+  "topic": "ch6",
+  "phonics": [
+   "short_oo"
+  ],
+  "mc": [
+   "i:book",
+   "i:writable_book",
+   "i:enchanted_book"
+  ]
+ },
+ {
+  "id": "w_bucket",
+  "en": "bucket",
+  "he": "דלי",
+  "heIpa": "dlˈi",
+  "emoji": "🪣",
+  "level": 6,
+  "topic": "ch6",
+  "phonics": [
+   "digraph_ck"
+  ],
+  "mc": [
+   "i:bucket"
+  ]
+ },
+ {
+  "id": "w_bee",
+  "en": "bee",
+  "he": "דבורה",
+  "heIpa": "dvoʁˈa",
+  "emoji": "🐝",
+  "level": 7,
+  "topic": "ch7",
+  "phonics": [
+   "long_ee"
+  ],
+  "mc": [
+   "e:bee"
+  ]
+ },
+ {
+  "id": "w_frog",
+  "en": "frog",
+  "he": "צפרדע",
+  "heIpa": "tsfaʁdˈea",
+  "emoji": "🐸",
+  "level": 7,
+  "topic": "ch7",
+  "phonics": [
+   "blend_fr",
+   "short_o"
+  ],
+  "mc": [
+   "e:frog"
+  ]
+ },
+ {
+  "id": "w_fox",
+  "en": "fox",
+  "he": "שועל",
+  "heIpa": "ʃuʔˈal",
+  "emoji": "🦊",
+  "level": 7,
+  "topic": "ch7",
+  "phonics": [
+   "cvc",
+   "short_o"
+  ],
+  "mc": [
+   "e:fox"
+  ]
+ },
+ {
+  "id": "w_rabbit",
+  "en": "rabbit",
+  "he": "ארנב",
+  "heIpa": "ʔaʁnˈav",
+  "emoji": "🐰",
+  "level": 7,
+  "topic": "ch7",
+  "phonics": [
+   "short_a"
+  ],
+  "mc": [
+   "e:rabbit",
+   "i:rabbit"
+  ]
+ },
+ {
+  "id": "w_turtle",
+  "en": "turtle",
+  "he": "צב",
+  "heIpa": "tsˈav",
+  "emoji": "🐢",
+  "level": 7,
+  "topic": "ch7",
+  "phonics": [
+   "r_controlled"
+  ],
+  "mc": [
+   "e:turtle"
+  ]
+ },
+ {
+  "id": "w_panda",
+  "en": "panda",
+  "he": "פנדה",
+  "heIpa": "pˈanda",
+  "emoji": "🐼",
+  "level": 7,
+  "topic": "ch7",
+  "phonics": [
+   "short_a"
+  ],
+  "mc": [
+   "e:panda"
+  ]
+ },
+ {
+  "id": "w_parrot",
+  "en": "parrot",
+  "he": "תוכי",
+  "heIpa": "tukˈi",
+  "emoji": "🦜",
+  "level": 7,
+  "topic": "ch7",
+  "phonics": [
+   "short_a"
+  ],
+  "mc": [
+   "e:parrot"
+  ]
+ },
+ {
+  "id": "w_bat",
+  "en": "bat",
+  "he": "עטלף",
+  "heIpa": "ʔatalˈef",
+  "emoji": "🦇",
+  "level": 7,
+  "topic": "ch7",
+  "phonics": [
+   "cvc",
+   "short_a"
+  ],
+  "mc": [
+   "e:bat"
+  ],
+  "confusables": [
+   "w_cat"
+  ]
+ },
+ {
+  "id": "w_spider",
+  "en": "spider",
+  "he": "עכביש",
+  "heIpa": "ʔakavˈiʃ",
+  "emoji": "🕷️",
+  "level": 7,
+  "topic": "ch7",
+  "phonics": [
+   "i_e"
+  ],
+  "mc": [
+   "e:spider",
+   "e:cave_spider"
+  ]
+ },
+ {
+  "id": "w_zombie",
+  "en": "zombie",
+  "he": "זומבי",
+  "heIpa": "zˈombi",
+  "emoji": "🧟",
+  "level": 7,
+  "topic": "ch7",
+  "phonics": [
+   "sight"
+  ],
+  "mc": [
+   "e:zombie",
+   "e:husk",
+   "e:zombie_villager",
+   "e:zombie_villager_v2",
+   "e:drowned"
+  ]
+ },
+ {
+  "id": "w_house",
+  "en": "house",
+  "he": "בית",
+  "heIpa": "bˈajit",
+  "emoji": "🏠",
+  "level": 8,
+  "topic": "ch8",
+  "phonics": [
+   "sight"
+  ],
+  "mc": []
+ },
+ {
+  "id": "w_window",
+  "en": "window",
+  "he": "חלון",
+  "heIpa": "χalˈon",
+  "emoji": "🪟",
+  "level": 8,
+  "topic": "ch8",
+  "phonics": [
+   "sight"
+  ],
+  "mc": [
+   "b:glass",
+   "b:glass_pane",
+   "i:glass",
+   "i:glass_pane"
+  ]
+ },
+ {
+  "id": "w_sun",
+  "en": "sun",
+  "he": "שמש",
+  "heIpa": "ʃˈemeʃ",
+  "emoji": "☀️",
+  "level": 8,
+  "topic": "ch8",
+  "phonics": [
+   "cvc",
+   "short_u"
+  ],
+  "mc": []
+ },
+ {
+  "id": "w_moon",
+  "en": "moon",
+  "he": "ירח",
+  "heIpa": "jaʁˈeaχ",
+  "emoji": "🌙",
+  "level": 8,
+  "topic": "ch8",
+  "phonics": [
+   "long_oo"
+  ],
+  "mc": []
+ },
+ {
+  "id": "w_star",
+  "en": "star",
+  "he": "כוכב",
+  "heIpa": "koχˈav",
+  "emoji": "⭐",
+  "level": 8,
+  "topic": "ch8",
+  "phonics": [
+   "blend_st",
+   "r_controlled"
+  ],
+  "mc": [
+   "i:nether_star"
+  ]
+ },
+ {
+  "id": "w_fire",
+  "en": "fire",
+  "he": "אש",
+  "heIpa": "ʔˈeʃ",
+  "emoji": "🔥",
+  "level": 8,
+  "topic": "ch8",
+  "phonics": [
+   "i_e"
+  ],
+  "mc": [
+   "b:fire",
+   "b:campfire",
+   "i:flint_and_steel"
+  ]
+ },
+ {
+  "id": "w_cloud",
+  "en": "cloud",
+  "he": "ענן",
+  "heIpa": "ʔanˈan",
+  "emoji": "☁️",
+  "level": 8,
+  "topic": "ch8",
+  "phonics": [
+   "blend_cl"
+  ],
+  "mc": []
+ },
+ {
+  "id": "w_rain",
+  "en": "rain",
+  "he": "גשם",
+  "heIpa": "gˈeʃem",
+  "emoji": "🌧️",
+  "level": 8,
+  "topic": "ch8",
+  "phonics": [
+   "sight"
+  ],
+  "mc": []
+ }
+]

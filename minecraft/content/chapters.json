@@ -1,0 +1,131 @@
+[
+ {
+  "n": 1,
+  "en": "The Animal Book",
+  "he": "ספר החיות",
+  "words": [
+   "w_cow",
+   "w_pig",
+   "w_sheep",
+   "w_chicken",
+   "w_horse",
+   "w_cat",
+   "w_wolf",
+   "w_fish"
+  ]
+ },
+ {
+  "n": 2,
+  "en": "The Food Book",
+  "he": "ספר האוכל",
+  "words": [
+   "w_apple",
+   "w_bread",
+   "w_egg",
+   "w_carrot",
+   "w_potato",
+   "w_cake",
+   "w_milk",
+   "w_cookie",
+   "w_melon"
+  ]
+ },
+ {
+  "n": 3,
+  "en": "The Nature Book",
+  "he": "ספר הטבע",
+  "words": [
+   "w_tree",
+   "w_wood",
+   "w_stone",
+   "w_sand",
+   "w_dirt",
+   "w_grass",
+   "w_flower",
+   "w_water",
+   "w_snow",
+   "w_leaves"
+  ]
+ },
+ {
+  "n": 4,
+  "en": "The Color Book",
+  "he": "ספר הצבעים",
+  "words": [
+   "w_red",
+   "w_blue",
+   "w_green",
+   "w_yellow",
+   "w_white",
+   "w_black",
+   "w_orange",
+   "w_purple"
+  ]
+ },
+ {
+  "n": 5,
+  "en": "The Number Book",
+  "he": "ספר המספרים",
+  "words": [
+   "w_one",
+   "w_two",
+   "w_three",
+   "w_four",
+   "w_five",
+   "w_six",
+   "w_seven",
+   "w_eight",
+   "w_nine",
+   "w_ten"
+  ]
+ },
+ {
+  "n": 6,
+  "en": "The Tool Book",
+  "he": "ספר הכלים",
+  "words": [
+   "w_sword",
+   "w_axe",
+   "w_pickaxe",
+   "w_bow",
+   "w_shield",
+   "w_bed",
+   "w_door",
+   "w_boat",
+   "w_book",
+   "w_bucket"
+  ]
+ },
+ {
+  "n": 7,
+  "en": "The Creature Book",
+  "he": "ספר היצורים",
+  "words": [
+   "w_bee",
+   "w_frog",
+   "w_fox",
+   "w_rabbit",
+   "w_turtle",
+   "w_panda",
+   "w_parrot",
+   "w_bat",
+   "w_spider",
+   "w_zombie"
+  ]
+ },
+ {
+  "n": 8,
+  "en": "The Sky and Home Book",
+  "he": "ספר הבית והשמיים",
+  "words": [
+   "w_house",
+   "w_window",
+   "w_sun",
+   "w_moon",
+   "w_star",
+   "w_fire",
+   "w_cloud",
+   "w_rain"
+  ]
+ }
+]

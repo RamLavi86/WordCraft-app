@@ -1,0 +1,278 @@
+[
+ {
+  "key": "welcome_first",
+  "en": "Hi! I am Tiko, the owl. Let's play and learn English!",
+  "he": "שלום! אני טיקו, הינשוף. בואו נשחק ונלמד אנגלית!",
+  "heIpa": "ʃalˈom! ʔanˈi tˈiko, hajanʃˈuf. bˈoʔu nesaχˈek venilmˈad ʔanglˈit!"
+ },
+ {
+  "key": "welcome_back",
+  "en": "Welcome back! I missed you!",
+  "he": "איזה כיף שחזרתם! התגעגעתי!",
+  "heIpa": "ʔˈeze kˈef ʃeχazaʁtˈem! hitgaʔagˈati!"
+ },
+ {
+  "key": "got_book",
+  "en": "This is the Word Book. Use it to play with me!",
+  "he": "זה ספר המילים. לחצו עליו כדי לשחק איתי!",
+  "heIpa": "ze sˈefeʁ hamilˈim. litsˈu ʔalˈav kˈedej lesaχˈek ʔitˈi!"
+ },
+ {
+  "key": "menu",
+  "en": "What shall we do?",
+  "he": "מה נעשה?",
+  "heIpa": "ma naʔasˈe?"
+ },
+ {
+  "key": "who_plays",
+  "en": "Who is playing?",
+  "he": "מי משחק?",
+  "heIpa": "mi mesaχˈek?"
+ },
+ {
+  "key": "listen_intro",
+  "en": "Listen, and tap the right picture!",
+  "he": "תקשיבו, ולחצו על התמונה הנכונה!",
+  "heIpa": "takʃˈivu, velitsˈu ʔal hatmunˈa hanχonˈa!"
+ },
+ {
+  "key": "read_intro",
+  "en": "Read the word, and tap the right picture!",
+  "he": "תקראו את המילה, ולחצו על התמונה הנכונה!",
+  "heIpa": "tikʁeʔˈu ʔet hamilˈa, velitsˈu ʔal hatmunˈa hanχonˈa!"
+ },
+ {
+  "key": "spell_intro",
+  "en": "Which word is spelled right?",
+  "he": "איזו מילה כתובה נכון?",
+  "heIpa": "ʔˈezo milˈa ktuvˈa naχˈon?"
+ },
+ {
+  "key": "type_intro",
+  "en": "Listen, and type the word!",
+  "he": "תקשיבו, ותכתבו את המילה!",
+  "heIpa": "takʃˈivu, vetiχtevˈu ʔet hamilˈa!"
+ },
+ {
+  "key": "try_again",
+  "en": "Oops! Try again!",
+  "he": "אופס! נסו שוב!",
+  "heIpa": "ʔˈups! nˈasu ʃˈuv!"
+ },
+ {
+  "key": "this_is",
+  "en": "This one!",
+  "he": "זאת התשובה!",
+  "heIpa": "zot hatʃuvˈa!"
+ },
+ {
+  "key": "praise_he",
+  "en": "Great job!",
+  "he": "כל הכבוד!",
+  "heIpa": "kol hakavˈod!"
+ },
+ {
+  "key": "praise0",
+  "en": "Great job!",
+  "he": null,
+  "heIpa": null
+ },
+ {
+  "key": "praise1",
+  "en": "Super!",
+  "he": null,
+  "heIpa": null
+ },
+ {
+  "key": "praise2",
+  "en": "Yes! Well done!",
+  "he": null,
+  "heIpa": null
+ },
+ {
+  "key": "praise3",
+  "en": "Awesome!",
+  "he": null,
+  "heIpa": null
+ },
+ {
+  "key": "praise4",
+  "en": "You did it!",
+  "he": null,
+  "heIpa": null
+ },
+ {
+  "key": "praise5",
+  "en": "Wow! Perfect!",
+  "he": null,
+  "heIpa": null
+ },
+ {
+  "key": "new_word",
+  "en": "New word!",
+  "he": "מילה חדשה!",
+  "heIpa": "milˈa χadaʃˈa!"
+ },
+ {
+  "key": "hush_appeared",
+  "en": "Look! A grey Hush block appeared! Let's find it!",
+  "he": "תראו! בלוק אפור של הערפל הופיע! בואו נמצא אותו!",
+  "heIpa": "tiʁʔˈu! blok ʔafˈoʁ ʃel haʔaʁˈafel hofˈia! bˈoʔu nimtsˈa ʔotˈo!"
+ },
+ {
+  "key": "hush_intro",
+  "en": "Answer my questions, and the Hush will go away!",
+  "he": "תענו על השאלות, והערפל ייעלם!",
+  "heIpa": "taʔanˈu ʔal haʃeʔelˈot, vehaʔaʁˈafel jeʔalˈem!"
+ },
+ {
+  "key": "hush_cleared",
+  "en": "The Hush is gone! Here is the treasure!",
+  "he": "הערפל נעלם! הנה האוצר!",
+  "heIpa": "haʔaʁˈafel neʔelˈam! hinˈe haʔotsˈaʁ!"
+ },
+ {
+  "key": "tasks_intro",
+  "en": "Here are my tasks for today!",
+  "he": "הנה המשימות שלי להיום!",
+  "heIpa": "hinˈe hamesimˈot ʃelˈi lehajˈom!"
+ },
+ {
+  "key": "task_done",
+  "en": "You did it! Here is your reward!",
+  "he": "יש! הנה הפרס!",
+  "heIpa": "jˈeʃ! hinˈe hapʁˈas!"
+ },
+ {
+  "key": "tasks_all_done",
+  "en": "All tasks are done! Come back tomorrow for new tasks!",
+  "he": "כל המשימות הושלמו! מחר יהיו משימות חדשות!",
+  "heIpa": "kol hamesimˈot huʃlemˈu! maχˈaʁ jihjˈu mesimˈot χadaʃˈot!"
+ },
+ {
+  "key": "task_new",
+  "en": "Here is a new task!",
+  "he": "הנה משימה חדשה!",
+  "heIpa": "hinˈe mesimˈa χadaʃˈa!"
+ },
+ {
+  "key": "level_up",
+  "en": "Level up!",
+  "he": "עליתם רמה!",
+  "heIpa": "ʔalitˈem ʁamˈa!"
+ },
+ {
+  "key": "chapter_story",
+  "en": "The Hush stole the words from my library. Let's bring them back!",
+  "he": "הערפל גנב את המילים מהספרייה שלי. בואו נחזיר אותן!",
+  "heIpa": "haʔaʁˈafel ganˈav ʔet hamilˈim mehasifʁijˈa ʃelˈi. bˈoʔu naχzˈiʁ ʔotˈan!"
+ },
+ {
+  "key": "chapter_done",
+  "en": "You finished the book! A new book is open!",
+  "he": "סיימתם את הספר! ספר חדש נפתח!",
+  "heIpa": "sijamtˈem ʔet hasˈefeʁ! sˈefeʁ χadˈaʃ niftˈaχ!"
+ },
+ {
+  "key": "chapter_progress",
+  "en": "Practice every day to finish the book!",
+  "he": "תתאמנו כל יום כדי לסיים את הספר!",
+  "heIpa": "titʔamnˈu kol jˈom kˈedej lesajˈem ʔet hasˈefeʁ!"
+ },
+ {
+  "key": "weekly",
+  "en": "You played four days this week! Here is a big treasure!",
+  "he": "שיחקתם ארבעה ימים השבוע! הנה אוצר גדול!",
+  "heIpa": "siχaktˈem ʔaʁbaʔˈa jamˈim haʃavˈua! hinˈe ʔotsˈaʁ gadˈol!"
+ },
+ {
+  "key": "cards_intro",
+  "en": "These are your word cards. Tap a card to hear it!",
+  "he": "אלה קלפי המילים. לחצו על קלף כדי לשמוע!",
+  "heIpa": "ʔˈele klafˈej hamilˈim. litsˈu ʔal klˈaf kˈedej liʃmˈoa!"
+ },
+ {
+  "key": "practice_done",
+  "en": "Great practice! Here is your reward!",
+  "he": "תרגול מעולה! הנה הפרס!",
+  "heIpa": "tiʁgˈul meʔulˈe! hinˈe hapʁˈas!"
+ },
+ {
+  "key": "practice_tired",
+  "en": "Let's go play! Come back later for more treasure.",
+  "he": "בואו נלך לשחק! תחזרו אחר כך לעוד אוצרות.",
+  "heIpa": "bˈoʔu nelˈeχ lesaχˈek! taχzeʁˈu ʔaχˈaʁ kˈaχ leʔˈod ʔotsaʁˈot."
+ },
+ {
+  "key": "goodnight",
+  "en": "It's late! Time to rest. See you tomorrow!",
+  "he": "כבר מאוחר! הגיע הזמן לנוח. נתראה מחר!",
+  "heIpa": "kvaʁ meʔuχˈaʁ! higˈia hazmˈan lanˈuaχ. nitʁaʔˈe maχˈaʁ!"
+ },
+ {
+  "key": "listen_again",
+  "en": "Listen again!",
+  "he": null,
+  "heIpa": null
+ },
+ {
+  "key": "which_picture",
+  "en": "Which picture is it?",
+  "he": null,
+  "heIpa": null
+ },
+ {
+  "key": "what_is_this",
+  "en": "What is this?",
+  "he": null,
+  "heIpa": null
+ },
+ {
+  "key": "chapter1",
+  "en": "Book one: The Animal Book!",
+  "he": "ספר ספר החיות",
+  "heIpa": "sˈefeʁ ʔeχˈad: sˈefeʁ haχajˈot!"
+ },
+ {
+  "key": "chapter2",
+  "en": "Book two: The Food Book!",
+  "he": "ספר ספר האוכל",
+  "heIpa": "sˈefeʁ ʃtˈajim: sˈefeʁ haʔoχˈel!"
+ },
+ {
+  "key": "chapter3",
+  "en": "Book three: The Nature Book!",
+  "he": "ספר ספר הטבע",
+  "heIpa": "sˈefeʁ ʃalˈoʃ: sˈefeʁ hatˈevaʔ!"
+ },
+ {
+  "key": "chapter4",
+  "en": "Book four: The Color Book!",
+  "he": "ספר ספר הצבעים",
+  "heIpa": "sˈefeʁ ʔaʁbˈa: sˈefeʁ hatsvaʔˈim!"
+ },
+ {
+  "key": "chapter5",
+  "en": "Book five: The Number Book!",
+  "he": "ספר ספר המספרים",
+  "heIpa": "sˈefeʁ χamˈeʃ: sˈefeʁ hamisparˈim!"
+ },
+ {
+  "key": "chapter6",
+  "en": "Book six: The Tool Book!",
+  "he": "ספר ספר הכלים",
+  "heIpa": "sˈefeʁ ʃˈeʃ: sˈefeʁ hakelˈim!"
+ },
+ {
+  "key": "chapter7",
+  "en": "Book seven: The Creature Book!",
+  "he": "ספר ספר היצורים",
+  "heIpa": "sˈefeʁ ʃˈeva: sˈefeʁ hajetsuʁˈim!"
+ },
+ {
+  "key": "chapter8",
+  "en": "Book eight: The Sky and Home Book!",
+  "he": "ספר ספר הבית והשמיים",
+  "heIpa": "sˈefeʁ ʃmˈone: sˈefeʁ habˈajit vehaʃamˈajim!"
+ }
+]

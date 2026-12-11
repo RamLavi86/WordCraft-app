@@ -23,7 +23,7 @@ describe('content', () => {
   it('catches nikud, duplicates and missing confusables', () => {
     const bad = [
       { id: 'w_cat', en: 'cat', he: 'חָתוּל', emoji: 'x', level: 1, topic: 't', phonics: ['cvc'], confusables: ['w_nope'] },
-      { id: 'w_cat', en: 'Cat', he: '', emoji: 'y', level: 9, topic: 't', phonics: [] },
+      { id: 'w_cat', en: 'Cat', he: '', emoji: 'y', level: 11, topic: 't', phonics: [] },
     ] as WordItem[];
     const errs = validateWords(bad).join('\n');
     expect(errs).toMatch(/nikud/);

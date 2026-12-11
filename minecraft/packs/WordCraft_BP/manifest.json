@@ -1,0 +1,64 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "WordCraft English (behaviour)",
+  "description": "Learn English with Tiko the owl: Word Book, Hush blocks, daily tasks.",
+  "uuid": "f00e3ac8-8b76-5d4a-8a7c-9b4474902ccd",
+  "version": [
+   1,
+   0,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   21,
+   90
+  ]
+ },
+ "modules": [
+  {
+   "type": "data",
+   "uuid": "3bdc145e-07ca-5ab4-aa27-00a6dd96a45a",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "script",
+   "language": "javascript",
+   "uuid": "2c8eef21-3bb1-538f-83c6-0f342220566e",
+   "version": [
+    1,
+    0,
+    0
+   ],
+   "entry": "scripts/main.js"
+  }
+ ],
+ "dependencies": [
+  {
+   "uuid": "70ea3440-0f6f-58bc-bf6e-5c0693934b74",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "module_name": "@minecraft/server",
+   "version": "2.0.0"
+  },
+  {
+   "module_name": "@minecraft/server-ui",
+   "version": "2.0.0"
+  }
+ ],
+ "metadata": {
+  "authors": [
+   "Ram Lavi family"
+  ],
+  "product_type": "addon"
+ }
+}

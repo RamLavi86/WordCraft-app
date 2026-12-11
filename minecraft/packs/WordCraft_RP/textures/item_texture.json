@@ -1,0 +1,11 @@
+{
+ "resource_pack_name": "wordcraft",
+ "texture_name": "atlas.items",
+ "texture_data": {
+  "wordcraft_book": {
+   "textures": [
+    "textures/wordcraft/word_book"
+   ]
+  }
+ }
+}

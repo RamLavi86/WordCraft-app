@@ -1,0 +1,930 @@
+[
+ {
+  "id": "find_cow",
+  "chapter": 1,
+  "kind": "find",
+  "word": "w_cow",
+  "count": 1,
+  "targets": [
+   "cow",
+   "mooshroom"
+  ],
+  "en": "Find a cow!",
+  "he": "תמצאו פרה!",
+  "heIpa": "timtseʔˈu paʁˈa!"
+ },
+ {
+  "id": "find_pig",
+  "chapter": 1,
+  "kind": "find",
+  "word": "w_pig",
+  "count": 1,
+  "targets": [
+   "pig"
+  ],
+  "en": "Find a pig!",
+  "he": "תמצאו חזיר!",
+  "heIpa": "timtseʔˈu χazˈiʁ!"
+ },
+ {
+  "id": "find_sheep",
+  "chapter": 1,
+  "kind": "find",
+  "word": "w_sheep",
+  "count": 1,
+  "targets": [
+   "sheep"
+  ],
+  "en": "Find a sheep!",
+  "he": "תמצאו כבשה!",
+  "heIpa": "timtseʔˈu kivsˈa!"
+ },
+ {
+  "id": "find_chicken",
+  "chapter": 1,
+  "kind": "find",
+  "word": "w_chicken",
+  "count": 1,
+  "targets": [
+   "chicken"
+  ],
+  "en": "Find a chicken!",
+  "he": "תמצאו תרנגולת!",
+  "heIpa": "timtseʔˈu taʁnegˈolet!"
+ },
+ {
+  "id": "find_horse",
+  "chapter": 1,
+  "kind": "find",
+  "word": "w_horse",
+  "count": 1,
+  "targets": [
+   "horse",
+   "donkey"
+  ],
+  "en": "Find a horse!",
+  "he": "תמצאו סוס!",
+  "heIpa": "timtseʔˈu sˈus!"
+ },
+ {
+  "id": "find_cat",
+  "chapter": 1,
+  "kind": "find",
+  "word": "w_cat",
+  "count": 1,
+  "targets": [
+   "cat",
+   "ocelot"
+  ],
+  "en": "Find a cat!",
+  "he": "תמצאו חתול!",
+  "heIpa": "timtseʔˈu χatˈul!"
+ },
+ {
+  "id": "find_wolf",
+  "chapter": 1,
+  "kind": "find",
+  "word": "w_wolf",
+  "count": 1,
+  "targets": [
+   "wolf"
+  ],
+  "en": "Find a wolf!",
+  "he": "תמצאו זאב!",
+  "heIpa": "timtseʔˈu zeʔˈev!"
+ },
+ {
+  "id": "find_fish",
+  "chapter": 1,
+  "kind": "find",
+  "word": "w_fish",
+  "count": 1,
+  "targets": [
+   "cod",
+   "salmon",
+   "tropicalfish"
+  ],
+  "en": "Find a fish!",
+  "he": "תמצאו דג!",
+  "heIpa": "timtseʔˈu dˈag!"
+ },
+ {
+  "id": "bring_apple1",
+  "chapter": 2,
+  "kind": "collect",
+  "word": "w_apple",
+  "count": 1,
+  "targets": [
+   "apple"
+  ],
+  "en": "Bring me an apple.",
+  "he": "תביאו לי תפוח.",
+  "heIpa": "tavˈiʔu li tapˈuaχ."
+ },
+ {
+  "id": "bring_apple2",
+  "chapter": 2,
+  "kind": "collect",
+  "word": "w_apple",
+  "count": 2,
+  "targets": [
+   "apple"
+  ],
+  "en": "Bring me two apples.",
+  "he": "תביאו לי שני תפוחים.",
+  "heIpa": "tavˈiʔu li ʃnˈej tapuχˈim."
+ },
+ {
+  "id": "bring_egg2",
+  "chapter": 2,
+  "kind": "collect",
+  "word": "w_egg",
+  "count": 2,
+  "targets": [
+   "egg"
+  ],
+  "en": "Bring me two eggs.",
+  "he": "תביאו לי שתי ביצים.",
+  "heIpa": "tavˈiʔu li ʃtˈej betsˈim."
+ },
+ {
+  "id": "bring_bread1",
+  "chapter": 2,
+  "kind": "collect",
+  "word": "w_bread",
+  "count": 1,
+  "targets": [
+   "bread"
+  ],
+  "en": "Bring me bread.",
+  "he": "תביאו לי לחם.",
+  "heIpa": "tavˈiʔu li lˈeχem."
+ },
+ {
+  "id": "bring_carrot2",
+  "chapter": 2,
+  "kind": "collect",
+  "word": "w_carrot",
+  "count": 2,
+  "targets": [
+   "carrot"
+  ],
+  "en": "Bring me two carrots.",
+  "he": "תביאו לי שני גזרים.",
+  "heIpa": "tavˈiʔu li ʃnˈej gezaʁˈim."
+ },
+ {
+  "id": "bring_potato3",
+  "chapter": 2,
+  "kind": "collect",
+  "word": "w_potato",
+  "count": 3,
+  "targets": [
+   "potato",
+   "baked_potato"
+  ],
+  "en": "Bring me three potatoes.",
+  "he": "תביאו לי שלושה תפוחי אדמה.",
+  "heIpa": "tavˈiʔu li ʃloʃˈa tapuχˈej ʔadamˈa."
+ },
+ {
+  "id": "bring_cake1",
+  "chapter": 2,
+  "kind": "collect",
+  "word": "w_cake",
+  "count": 1,
+  "targets": [
+   "cake"
+  ],
+  "en": "Bring me a cake.",
+  "he": "תביאו לי עוגה.",
+  "heIpa": "tavˈiʔu li ʔugˈa."
+ },
+ {
+  "id": "bring_milk1",
+  "chapter": 2,
+  "kind": "collect",
+  "word": "w_milk",
+  "count": 1,
+  "targets": [
+   "milk_bucket"
+  ],
+  "en": "Bring me milk.",
+  "he": "תביאו לי חלב.",
+  "heIpa": "tavˈiʔu li χalˈav."
+ },
+ {
+  "id": "bring_cookie2",
+  "chapter": 2,
+  "kind": "collect",
+  "word": "w_cookie",
+  "count": 2,
+  "targets": [
+   "cookie"
+  ],
+  "en": "Bring me two cookies.",
+  "he": "תביאו לי שתי עוגיות.",
+  "heIpa": "tavˈiʔu li ʃtˈej ʔugijˈot."
+ },
+ {
+  "id": "bring_melon3",
+  "chapter": 2,
+  "kind": "collect",
+  "word": "w_melon",
+  "count": 3,
+  "targets": [
+   "melon_slice"
+  ],
+  "en": "Bring me three melon slices.",
+  "he": "תביאו לי שלוש פרוסות אבטיח.",
+  "heIpa": "tavˈiʔu li ʃalˈoʃ pʁusˈot ʔavatˈiaχ."
+ },
+ {
+  "id": "col_wood5",
+  "chapter": 3,
+  "kind": "collect",
+  "word": "w_wood",
+  "count": 5,
+  "targets": [
+   "*_log",
+   "*_planks"
+  ],
+  "en": "Collect five wood blocks.",
+  "he": "תאספו חמישה בלוקים של עץ.",
+  "heIpa": "teʔesfˈu χamiʃˈa blokˈim ʃel ʔˈets."
+ },
+ {
+  "id": "col_stone4",
+  "chapter": 3,
+  "kind": "collect",
+  "word": "w_stone",
+  "count": 4,
+  "targets": [
+   "cobblestone",
+   "stone"
+  ],
+  "en": "Collect four stone blocks.",
+  "he": "תאספו ארבעה בלוקים של אבן.",
+  "heIpa": "teʔesfˈu ʔaʁbaʔˈa blokˈim ʃel ʔˈeven."
+ },
+ {
+  "id": "col_sand5",
+  "chapter": 3,
+  "kind": "collect",
+  "word": "w_sand",
+  "count": 5,
+  "targets": [
+   "sand",
+   "red_sand"
+  ],
+  "en": "Collect five sand blocks.",
+  "he": "תאספו חמישה בלוקים של חול.",
+  "heIpa": "teʔesfˈu χamiʃˈa blokˈim ʃel χˈol."
+ },
+ {
+  "id": "col_dirt3",
+  "chapter": 3,
+  "kind": "collect",
+  "word": "w_dirt",
+  "count": 3,
+  "targets": [
+   "dirt"
+  ],
+  "en": "Collect three dirt blocks.",
+  "he": "תאספו שלושה בלוקים של אדמה.",
+  "heIpa": "teʔesfˈu ʃloʃˈa blokˈim ʃel ʔadamˈa."
+ },
+ {
+  "id": "col_flower2",
+  "chapter": 3,
+  "kind": "collect",
+  "word": "w_flower",
+  "count": 2,
+  "targets": [
+   "poppy",
+   "dandelion",
+   "cornflower",
+   "*_tulip",
+   "allium",
+   "azure_bluet",
+   "oxeye_daisy",
+   "blue_orchid",
+   "red_flower",
+   "yellow_flower"
+  ],
+  "en": "Bring me two flowers.",
+  "he": "תביאו לי שני פרחים.",
+  "heIpa": "tavˈiʔu li ʃnˈej pʁaχˈim."
+ },
+ {
+  "id": "col_leaves4",
+  "chapter": 3,
+  "kind": "collect",
+  "word": "w_leaves",
+  "count": 4,
+  "targets": [
+   "*_leaves"
+  ],
+  "en": "Collect four leaves blocks.",
+  "he": "תאספו ארבעה בלוקים של עלים.",
+  "heIpa": "teʔesfˈu ʔaʁbaʔˈa blokˈim ʃel ʔalˈim."
+ },
+ {
+  "id": "col_snow3",
+  "chapter": 3,
+  "kind": "collect",
+  "word": "w_snow",
+  "count": 3,
+  "targets": [
+   "snowball"
+  ],
+  "en": "Bring me three snowballs.",
+  "he": "תביאו לי שלושה כדורי שלג.",
+  "heIpa": "tavˈiʔu li ʃloʃˈa kaduʁˈej ʃˈeleg."
+ },
+ {
+  "id": "col_water1",
+  "chapter": 3,
+  "kind": "collect",
+  "word": "w_water",
+  "count": 1,
+  "targets": [
+   "water_bucket"
+  ],
+  "en": "Bring me a bucket of water.",
+  "he": "תביאו לי דלי מים.",
+  "heIpa": "tavˈiʔu li dlˈi mˈajim."
+ },
+ {
+  "id": "color_redflower",
+  "chapter": 4,
+  "kind": "collect",
+  "word": "w_red",
+  "count": 1,
+  "targets": [
+   "poppy",
+   "red_flower",
+   "red_tulip"
+  ],
+  "en": "Bring me a red flower.",
+  "he": "תביאו לי פרח אדום.",
+  "heIpa": "tavˈiʔu li pˈeʁaχ ʔadˈom."
+ },
+ {
+  "id": "color_yellowflower",
+  "chapter": 4,
+  "kind": "collect",
+  "word": "w_yellow",
+  "count": 1,
+  "targets": [
+   "dandelion",
+   "yellow_flower"
+  ],
+  "en": "Bring me a yellow flower.",
+  "he": "תביאו לי פרח צהוב.",
+  "heIpa": "tavˈiʔu li pˈeʁaχ tsahˈov."
+ },
+ {
+  "id": "color_bluefl",
+  "chapter": 4,
+  "kind": "collect",
+  "word": "w_blue",
+  "count": 1,
+  "targets": [
+   "cornflower",
+   "blue_orchid"
+  ],
+  "en": "Bring me a blue flower.",
+  "he": "תביאו לי פרח כחול.",
+  "heIpa": "tavˈiʔu li pˈeʁaχ kaχˈol."
+ },
+ {
+  "id": "color_whitewool",
+  "chapter": 4,
+  "kind": "collect",
+  "word": "w_white",
+  "count": 2,
+  "targets": [
+   "white_wool"
+  ],
+  "en": "Bring me two white wool blocks.",
+  "he": "תביאו לי שני בלוקים של צמר לבן.",
+  "heIpa": "tavˈiʔu li ʃnˈej blokˈim ʃel tsˈemeʁ lavˈan."
+ },
+ {
+  "id": "color_blackink",
+  "chapter": 4,
+  "kind": "collect",
+  "word": "w_black",
+  "count": 1,
+  "targets": [
+   "ink_sac",
+   "black_dye"
+  ],
+  "en": "Bring me something black: an ink sac!",
+  "he": "תביאו לי משהו שחור: שק דיו!",
+  "heIpa": "tavˈiʔu li mˈaʃehu ʃaχˈoʁ: sak djˈo!"
+ },
+ {
+  "id": "color_greenleaf",
+  "chapter": 4,
+  "kind": "collect",
+  "word": "w_green",
+  "count": 3,
+  "targets": [
+   "*_leaves",
+   "green_dye",
+   "cactus"
+  ],
+  "en": "Bring me three green things: leaves or a cactus.",
+  "he": "תביאו לי שלושה דברים ירוקים: עלים או קקטוס.",
+  "heIpa": "tavˈiʔu li ʃloʃˈa dvaʁˈim jeʁukˈim: ʔalˈim ʔo kˈaktus."
+ },
+ {
+  "id": "color_orangetulip",
+  "chapter": 4,
+  "kind": "collect",
+  "word": "w_orange",
+  "count": 1,
+  "targets": [
+   "orange_tulip",
+   "orange_dye",
+   "pumpkin"
+  ],
+  "en": "Bring me something orange: a pumpkin or an orange flower.",
+  "he": "תביאו לי משהו כתום: דלעת או פרח כתום.",
+  "heIpa": "tavˈiʔu li mˈaʃehu katˈom: dlˈaʔat ʔo pˈeʁaχ katˈom."
+ },
+ {
+  "id": "num_cows2",
+  "chapter": 5,
+  "kind": "find",
+  "word": "w_two",
+  "count": 2,
+  "targets": [
+   "cow",
+   "mooshroom"
+  ],
+  "en": "Find two cows!",
+  "he": "תמצאו שתי פרות!",
+  "heIpa": "timtseʔˈu ʃtˈej paʁˈot!"
+ },
+ {
+  "id": "num_sheep3",
+  "chapter": 5,
+  "kind": "find",
+  "word": "w_three",
+  "count": 3,
+  "targets": [
+   "sheep"
+  ],
+  "en": "Find three sheep!",
+  "he": "תמצאו שלוש כבשים!",
+  "heIpa": "timtseʔˈu ʃalˈoʃ kvasˈim!"
+ },
+ {
+  "id": "num_pigs2",
+  "chapter": 5,
+  "kind": "find",
+  "word": "w_two",
+  "count": 2,
+  "targets": [
+   "pig"
+  ],
+  "en": "Find two pigs!",
+  "he": "תמצאו שני חזירים!",
+  "heIpa": "timtseʔˈu ʃnˈej χaziʁˈim!"
+ },
+ {
+  "id": "num_chicken4",
+  "chapter": 5,
+  "kind": "find",
+  "word": "w_four",
+  "count": 4,
+  "targets": [
+   "chicken"
+  ],
+  "en": "Find four chickens!",
+  "he": "תמצאו ארבע תרנגולות!",
+  "heIpa": "timtseʔˈu ʔaʁbˈa taʁnegolˈot!"
+ },
+ {
+  "id": "num_eggs4",
+  "chapter": 5,
+  "kind": "collect",
+  "word": "w_four",
+  "count": 4,
+  "targets": [
+   "egg"
+  ],
+  "en": "Bring me four eggs.",
+  "he": "תביאו לי ארבע ביצים.",
+  "heIpa": "tavˈiʔu li ʔaʁbˈa betsˈim."
+ },
+ {
+  "id": "num_wood6",
+  "chapter": 5,
+  "kind": "collect",
+  "word": "w_six",
+  "count": 6,
+  "targets": [
+   "*_log",
+   "*_planks"
+  ],
+  "en": "Collect six wood blocks.",
+  "he": "תאספו שישה בלוקים של עץ.",
+  "heIpa": "teʔesfˈu ʃiʃˈa blokˈim ʃel ʔˈets."
+ },
+ {
+  "id": "num_stone7",
+  "chapter": 5,
+  "kind": "collect",
+  "word": "w_seven",
+  "count": 7,
+  "targets": [
+   "cobblestone",
+   "stone"
+  ],
+  "en": "Collect seven stone blocks.",
+  "he": "תאספו שבעה בלוקים של אבן.",
+  "heIpa": "teʔesfˈu ʃivʔˈa blokˈim ʃel ʔˈeven."
+ },
+ {
+  "id": "num_sand8",
+  "chapter": 5,
+  "kind": "collect",
+  "word": "w_eight",
+  "count": 8,
+  "targets": [
+   "sand",
+   "red_sand"
+  ],
+  "en": "Collect eight sand blocks.",
+  "he": "תאספו שמונה בלוקים של חול.",
+  "heIpa": "teʔesfˈu ʃmonˈa blokˈim ʃel χˈol."
+ },
+ {
+  "id": "num_dirt9",
+  "chapter": 5,
+  "kind": "collect",
+  "word": "w_nine",
+  "count": 9,
+  "targets": [
+   "dirt"
+  ],
+  "en": "Collect nine dirt blocks.",
+  "he": "תאספו תשעה בלוקים של אדמה.",
+  "heIpa": "teʔesfˈu tiʃʔˈa blokˈim ʃel ʔadamˈa."
+ },
+ {
+  "id": "num_wood10",
+  "chapter": 5,
+  "kind": "collect",
+  "word": "w_ten",
+  "count": 10,
+  "targets": [
+   "*_log",
+   "*_planks"
+  ],
+  "en": "Collect ten wood blocks.",
+  "he": "תאספו עשרה בלוקים של עץ.",
+  "heIpa": "teʔesfˈu ʔasaʁˈa blokˈim ʃel ʔˈets."
+ },
+ {
+  "id": "num_apple5",
+  "chapter": 5,
+  "kind": "collect",
+  "word": "w_five",
+  "count": 5,
+  "targets": [
+   "apple"
+  ],
+  "en": "Bring me five apples.",
+  "he": "תביאו לי חמישה תפוחים.",
+  "heIpa": "tavˈiʔu li χamiʃˈa tapuχˈim."
+ },
+ {
+  "id": "make_sword",
+  "chapter": 6,
+  "kind": "make",
+  "word": "w_sword",
+  "count": 1,
+  "targets": [
+   "*_sword"
+  ],
+  "en": "Make a sword!",
+  "he": "תבנו חרב!",
+  "heIpa": "tivnˈu χˈeʁev!"
+ },
+ {
+  "id": "make_axe",
+  "chapter": 6,
+  "kind": "make",
+  "word": "w_axe",
+  "count": 1,
+  "targets": [
+   "*_axe"
+  ],
+  "en": "Make an axe!",
+  "he": "תבנו גרזן!",
+  "heIpa": "tivnˈu gaʁzˈen!"
+ },
+ {
+  "id": "make_pickaxe",
+  "chapter": 6,
+  "kind": "make",
+  "word": "w_pickaxe",
+  "count": 1,
+  "targets": [
+   "*_pickaxe"
+  ],
+  "en": "Make a pickaxe!",
+  "he": "תבנו מכוש!",
+  "heIpa": "tivnˈu maχˈoʃ!"
+ },
+ {
+  "id": "make_bow",
+  "chapter": 6,
+  "kind": "make",
+  "word": "w_bow",
+  "count": 1,
+  "targets": [
+   "bow"
+  ],
+  "en": "Make a bow!",
+  "he": "תבנו קשת!",
+  "heIpa": "tivnˈu kˈeʃet!"
+ },
+ {
+  "id": "make_shield",
+  "chapter": 6,
+  "kind": "make",
+  "word": "w_shield",
+  "count": 1,
+  "targets": [
+   "shield"
+  ],
+  "en": "Make a shield!",
+  "he": "תבנו מגן!",
+  "heIpa": "tivnˈu magˈen!"
+ },
+ {
+  "id": "make_bed",
+  "chapter": 6,
+  "kind": "make",
+  "word": "w_bed",
+  "count": 1,
+  "targets": [
+   "*_bed",
+   "bed"
+  ],
+  "en": "Make a bed!",
+  "he": "תבנו מיטה!",
+  "heIpa": "tivnˈu mitˈa!"
+ },
+ {
+  "id": "make_door",
+  "chapter": 6,
+  "kind": "make",
+  "word": "w_door",
+  "count": 1,
+  "targets": [
+   "*_door",
+   "wooden_door"
+  ],
+  "en": "Make a door!",
+  "he": "תבנו דלת!",
+  "heIpa": "tivnˈu dˈelet!"
+ },
+ {
+  "id": "make_boat",
+  "chapter": 6,
+  "kind": "make",
+  "word": "w_boat",
+  "count": 1,
+  "targets": [
+   "*_boat",
+   "boat"
+  ],
+  "en": "Make a boat!",
+  "he": "תבנו סירה!",
+  "heIpa": "tivnˈu siʁˈa!"
+ },
+ {
+  "id": "make_book",
+  "chapter": 6,
+  "kind": "make",
+  "word": "w_book",
+  "count": 1,
+  "targets": [
+   "book"
+  ],
+  "en": "Make a book!",
+  "he": "תבנו ספר!",
+  "heIpa": "tivnˈu sˈefeʁ!"
+ },
+ {
+  "id": "make_bucket",
+  "chapter": 6,
+  "kind": "make",
+  "word": "w_bucket",
+  "count": 1,
+  "targets": [
+   "bucket",
+   "water_bucket",
+   "milk_bucket"
+  ],
+  "en": "Make a bucket!",
+  "he": "תבנו דלי!",
+  "heIpa": "tivnˈu dlˈi!"
+ },
+ {
+  "id": "find_bee",
+  "chapter": 7,
+  "kind": "find",
+  "word": "w_bee",
+  "count": 1,
+  "targets": [
+   "bee"
+  ],
+  "en": "Find a bee!",
+  "he": "תמצאו דבורה!",
+  "heIpa": "timtseʔˈu dvoʁˈa!"
+ },
+ {
+  "id": "find_frog",
+  "chapter": 7,
+  "kind": "find",
+  "word": "w_frog",
+  "count": 1,
+  "targets": [
+   "frog"
+  ],
+  "en": "Find a frog!",
+  "he": "תמצאו צפרדע!",
+  "heIpa": "timtseʔˈu tsfaʁdˈea!"
+ },
+ {
+  "id": "find_fox",
+  "chapter": 7,
+  "kind": "find",
+  "word": "w_fox",
+  "count": 1,
+  "targets": [
+   "fox"
+  ],
+  "en": "Find a fox!",
+  "he": "תמצאו שועל!",
+  "heIpa": "timtseʔˈu ʃuʔˈal!"
+ },
+ {
+  "id": "find_rabbit",
+  "chapter": 7,
+  "kind": "find",
+  "word": "w_rabbit",
+  "count": 1,
+  "targets": [
+   "rabbit"
+  ],
+  "en": "Find a rabbit!",
+  "he": "תמצאו ארנב!",
+  "heIpa": "timtseʔˈu ʔaʁnˈav!"
+ },
+ {
+  "id": "find_turtle",
+  "chapter": 7,
+  "kind": "find",
+  "word": "w_turtle",
+  "count": 1,
+  "targets": [
+   "turtle"
+  ],
+  "en": "Find a turtle!",
+  "he": "תמצאו צב!",
+  "heIpa": "timtseʔˈu tsˈav!"
+ },
+ {
+  "id": "find_panda",
+  "chapter": 7,
+  "kind": "find",
+  "word": "w_panda",
+  "count": 1,
+  "targets": [
+   "panda"
+  ],
+  "en": "Find a panda!",
+  "he": "תמצאו פנדה!",
+  "heIpa": "timtseʔˈu pˈanda!"
+ },
+ {
+  "id": "find_parrot",
+  "chapter": 7,
+  "kind": "find",
+  "word": "w_parrot",
+  "count": 1,
+  "targets": [
+   "parrot"
+  ],
+  "en": "Find a parrot!",
+  "he": "תמצאו תוכי!",
+  "heIpa": "timtseʔˈu tukˈi!"
+ },
+ {
+  "id": "find_bat",
+  "chapter": 7,
+  "kind": "find",
+  "word": "w_bat",
+  "count": 1,
+  "targets": [
+   "bat"
+  ],
+  "en": "Find a bat!",
+  "he": "תמצאו עטלף!",
+  "heIpa": "timtseʔˈu ʔatalˈef!"
+ },
+ {
+  "id": "find_spider",
+  "chapter": 7,
+  "kind": "find",
+  "word": "w_spider",
+  "count": 1,
+  "targets": [
+   "spider",
+   "cave_spider"
+  ],
+  "en": "Find a spider!",
+  "he": "תמצאו עכביש!",
+  "heIpa": "timtseʔˈu ʔakavˈiʃ!"
+ },
+ {
+  "id": "find_zombie",
+  "chapter": 7,
+  "kind": "find",
+  "word": "w_zombie",
+  "count": 1,
+  "targets": [
+   "zombie",
+   "husk",
+   "zombie_villager",
+   "zombie_villager_v2",
+   "drowned"
+  ],
+  "en": "Find a zombie!",
+  "he": "תמצאו זומבי!",
+  "heIpa": "timtseʔˈu zˈombi!"
+ },
+ {
+  "id": "home_glass",
+  "chapter": 8,
+  "kind": "collect",
+  "word": "w_window",
+  "count": 4,
+  "targets": [
+   "glass",
+   "glass_pane"
+  ],
+  "en": "Make four glass blocks for a window.",
+  "he": "תכינו ארבעה בלוקים של זכוכית לחלון.",
+  "heIpa": "taχinˈu ʔaʁbaʔˈa blokˈim ʃel zχuχˈit leχalˈon."
+ },
+ {
+  "id": "home_campfire",
+  "chapter": 8,
+  "kind": "make",
+  "word": "w_fire",
+  "count": 1,
+  "targets": [
+   "campfire"
+  ],
+  "en": "Make a campfire!",
+  "he": "תבנו מדורה!",
+  "heIpa": "tivnˈu meduʁˈa!"
+ },
+ {
+  "id": "home_torch",
+  "chapter": 8,
+  "kind": "collect",
+  "word": "w_fire",
+  "count": 5,
+  "targets": [
+   "torch"
+  ],
+  "en": "Make five torches for the night.",
+  "he": "תכינו חמישה לפידים ללילה.",
+  "heIpa": "taχinˈu χamiʃˈa lapidˈim lalˈajla."
+ },
+ {
+  "id": "home_doorbed",
+  "chapter": 8,
+  "kind": "make",
+  "word": "w_house",
+  "count": 1,
+  "targets": [
+   "*_door",
+   "wooden_door"
+  ],
+  "en": "Build a house with a door!",
+  "he": "תבנו בית עם דלת!",
+  "heIpa": "tivnˈu bˈajit ʔim dˈelet!"
+ }
+]

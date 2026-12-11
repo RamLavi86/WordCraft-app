@@ -1,0 +1,48 @@
+name: Build WordCraft Minecraft add-on
+
+on:
+  push:
+    branches: [minecraft-addon]
+    paths: ['minecraft/**', 'src/core/**', '.github/workflows/build-mcaddon.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: minecraft
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Logic tests
+        run: npx vitest run
+      - name: Type check against the Minecraft scripting API
+        run: npx tsc --noEmit -p .
+      - name: Simulated play-through
+        run: |
+          npx esbuild tests/smoke.ts --bundle --platform=node --format=esm \
+            --alias:@minecraft/server=./tests/mock/server.ts --alias:@minecraft/server-ui=./tests/mock/ui.ts \
+            --outfile=/tmp/smoke.mjs --log-level=warning
+          node /tmp/smoke.mjs
+      - name: Package .mcaddon
+        run: ./tools/build.sh && cp dist/WordCraft-English.mcaddon "dist/WordCraft-English-${{ github.run_number }}.mcaddon"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WordCraft-English-${{ github.run_number }}
+          path: minecraft/dist/WordCraft-English-${{ github.run_number }}.mcaddon
+      - name: Publish as a GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: addon-${{ github.run_number }}
+          name: WordCraft English Minecraft add-on ${{ github.run_number }}
+          body: Tap WordCraft-English-${{ github.run_number }}.mcaddon on the tablet to import it into Minecraft, then turn on the behaviour pack for a world.
+          files: minecraft/dist/WordCraft-English-${{ github.run_number }}.mcaddon
+          prerelease: true

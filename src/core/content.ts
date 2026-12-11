@@ -17,7 +17,7 @@ export function validateWords(words: WordItem[]): string[] {
     if (!w.he || !HEBREW.test(w.he)) errs.push(`${where}: missing Hebrew translation`);
     if (NIKUD.test(w.he ?? '')) errs.push(`${where}: Hebrew must be without nikud`);
     if (!w.emoji) errs.push(`${where}: missing picture`);
-    if (!Number.isInteger(w.level) || w.level < 1 || w.level > 6) errs.push(`${where}: level must be 1-6`);
+    if (!Number.isInteger(w.level) || w.level < 1 || w.level > 10) errs.push(`${where}: level must be 1-10`);
     if (!Array.isArray(w.phonics) || w.phonics.length === 0) errs.push(`${where}: needs at least one phonics tag`);
     if (w.craft && !CRAFT_OUTPUTS.has(w.craft.gives)) errs.push(`${where}: craft output "${w.craft.gives}" is unknown`);
   }
